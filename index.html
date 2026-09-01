@@ -1,3373 +1,587 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="description" content="Portfolio Haitam TEDBIR"/>
-<title>Work-TEDBIR Haitam Portfolio</title>
-<link rel="icon" href="/image/ME cv.png" type="image/x-icon">
-
-<style>
-:root {
-  --bg: #ffffff;
-  --card-bg: #f8f9fb;
-  --border: #e3e5e8;
-  --accent: #e94343;
-  --accent-2: #b8302c;
-  --text-main: #17181a;
-  --text-body: #5f6670;
-  --icon-default: #34383d;
-
-  /* Scrollbar theme */
-  --scrollbar-track: #ffffff;
-  --scrollbar-thumb: #e94343;
-  --scrollbar-thumb-hover: #b8302c;
-}
-
-* { box-sizing: border-box; margin: 0; padding: 0; }
-
-body {
-  background: var(--bg);
-  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-  color: var(--text-main);
-  min-height: 100vh;
-}
-
-html { scroll-behavior: smooth; }
-
-.page {
-  max-width: 1100px;
-  margin: 0 auto;
-  padding: 90px 20px;
-  border-bottom: 1px solid var(--border);
-}
-
-.page:last-of-type { border-bottom: none; padding-bottom: 40px; }
-
-.section-title {
-  text-align: center;
-  color: var(--text-main);
-  font-size: 1.3rem;
-  font-weight: 700;
-  margin: 60px 0 36px;
-}
-
-#about .section-title {
-  font-size: 2rem;
-  font-weight: 800;
-}
-
-#about .section-title span {
-  color: var(--accent);
-}
-
-/* ===================== LANGUAGE SWITCHER ===================== */
-.language-switcher {
-    position: fixed;
-    top: 20px;
-    right: 20px;
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    background: rgba(28, 28, 30, 0.65);
-    backdrop-filter: blur(14px);
-    -webkit-backdrop-filter: blur(14px);
-    border: 1px solid rgba(255, 255, 255, 0.08);
-    padding: 8px 14px;
-    border-radius: 999px;
-    z-index: 1500;
-}
-
-.language-switcher .divider {
-    color: var(--border);
-    font-size: 14px;
-}
-
-.language-switcher .lang-btn {
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-    color: var(--text-body);
-    text-decoration: none;
-    font-size: 14px;
-    font-weight: 600;
-    padding: 4px 8px;
-    border-radius: 6px;
-    transition: all 0.25s ease;
-}
-
-.language-switcher .flag-icon {
-    display: block;
-    border-radius: 2px;
-    object-fit: cover;
-    box-shadow: 0 0 4px rgba(0, 0, 0, 0.3);
-}
-
-.language-switcher .lang-btn:hover {
-    color: var(--text-main);
-    background: rgba(255, 255, 255, 0.05);
-}
-
-.language-switcher .lang-btn.active {
-    color: var(--accent);
-    background: rgba(233, 67, 67, 0.1);
-}
-
-/* ===================== ACCUEIL ===================== */
-#home.page {
-  max-width: 3000px;
-  display: flex;
-  justify-content: center;
-  min-height: 90vh;
-  align-items: center;
-}
-
-.profile {
-  width: 100%;
-  text-align: center;
-  padding: 20px 40px;
-}
-
-.profile-img {
-  position: relative;
-  width: 190px;
-  height: 190px;
-  margin: 0 auto 32px;
-  animation: float 4s ease-in-out infinite;
-}
-
-@keyframes float {
-  0%, 100% { transform: translateY(0); }
-  50% { transform: translateY(-14px); }
-}
-
-@keyframes heroLoad {
-  from { opacity: 0; transform: scale(0.9); }
-  to { opacity: 1; transform: scale(1); }
-}
-
-#home .profile {
-  animation: heroLoad 0.9s cubic-bezier(0.22, 1, 0.36, 1) both;
-}
-
-.profile-img img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  border-radius: 50%;
-  border: 3px solid var(--accent);
-  box-shadow: 0 0 40px rgba(233, 67, 67, 0.35);
-}
-
-.profile-img .badge {
-  position: absolute;
-  bottom: 6px;
-  right: 6px;
-  width: 38px;
-  height: 38px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  background: var(--accent);
-  color: #fff;
-  border-radius: 50%;
-  font-size: 0.9rem;
-  border: 3px solid var(--bg);
-}
-
-.profile-name {
-  font-size: 3.6rem;
-  font-weight: 1000;
-  line-height: 1.15;
-  color: var(--accent);
-  margin: 0 0 18px;
-}
-
-.profile-title {
-  font-size: 1.5rem;
-  font-weight: 600;
-  color: #d7dbe0;
-  margin: 0 0 20px;
-}
-
-.profile-desc {
-  font-size: 1.1rem;
-  line-height: 2;
-  color: var(--text-body);
-  max-width: 900px;
-  margin: 0 auto 32px;
-}
-
-.profile-buttons {
-  display: flex;
-  justify-content: center;
-  gap: 16px;
-  flex-wrap: wrap;
-  margin-bottom: 30px;
-}
-
-.btn-filled {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  padding: 12px 24px;
-  border-radius: 999px;
-  font-weight: 600;
-  font-size: 0.95rem;
-  text-decoration: none;
-  color: #fff;
-  background: #e05c4d;
-  box-shadow: 0 0 20px rgba(224, 92, 77, 0.55);
-  transition: box-shadow 0.2s ease, transform 0.2s ease;
-}
-
-.btn-filled:hover {
-  box-shadow: 0 0 30px rgba(224, 92, 77, 0.8);
-  transform: translateY(-2px);
-}
-
-.btn-outline {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  padding: 12px 24px;
-  border-radius: 999px;
-  font-weight: 600;
-  font-size: 0.95rem;
-  text-decoration: none;
-  background: transparent;
-  color: var(--accent);
-  border: 1.5px solid var(--accent);
-  transition: opacity 0.2s ease;
-}
-
-.btn-outline:hover { opacity: 0.85; }
-
-.social-icons {
-  display: flex;
-  justify-content: center;
-  gap: 14px;
-}
-
-.social-icons a {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 3rem;
-  height: 3rem;
-  border-radius: 10px;
-  background: #232326;
-  color: var(--accent);
-  text-decoration: none;
-  font-size: 1.1rem;
-  transition: background 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
-}
-
-.social-icons a:hover {
-  background-color: #b74b4b;
-  color: #000;
-  transform: scale(1.15) translateY(-4px);
-  box-shadow: 0 0 25px #b74b4b;
-}
-
-/* ===================== À PROPOS ===================== */
-.about-heading {
-  text-align: center;
-  margin-bottom: 60px;
-}
-
-.about-heading h1 { font-size: 2.75rem; font-weight: 800; }
-.about-heading h1 span { color: var(--accent); }
-
-.about-heading .underline {
-  width: 70px;
-  height: 4px;
-  background: var(--accent);
-  margin: 18px auto 0;
-  border-radius: 2px;
-}
-
-.about-grid {
-  display: grid;
-  grid-template-columns: 1.4fr 1fr;
-  gap: 30px;
-  margin-bottom: 90px;
-}
-
-.about-card {
-  background: var(--card-bg);
-  border: 1px solid var(--border);
-  border-radius: 12px;
-  padding: 40px;
-}
-
-.about-card h2 { color: var(--accent); font-size: 1.4rem; margin-bottom: 20px; }
-.about-card p { color: var(--text-body); line-height: 1.75; font-size: 1rem; }
-
-.expertise-grid {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 26px;
-}
-
-.expertise-card {
-  background: var(--card-bg);
-  border: 1px solid var(--border);
-  border-radius: 14px;
-  padding: 40px 28px;
-  text-align: center;
-  cursor: pointer;
-  transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
-}
-
-.expertise-card:hover {
-  transform: translateY(-4px);
-  border-color: var(--accent);
-  box-shadow: 0 8px 24px rgba(233, 67, 67, 0.15);
-}
-
-.expertise-icon {
-  width: 80px;
-  height: 80px;
-  background: linear-gradient(135deg, var(--accent), var(--accent-2));
-  border-radius: 50%;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  margin: 0 auto 22px;
-  font-size: 1.8rem;
-  color: #fff;
-  box-shadow: 0 0 26px rgba(233, 67, 67, 0.45);
-  transition: box-shadow 0.25s ease, transform 0.25s ease;
-}
-
-.expertise-card:hover .expertise-icon {
-  box-shadow: 0 0 36px rgba(233, 67, 67, 0.7);
-  transform: scale(1.06);
-}
-
-.expertise-icon svg {
-  width: 30px;
-  height: 30px;
-  fill: none;
-  stroke: #fff;
-  stroke-width: 2;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-}
-
-.skill-icon-text { font-weight: 800; font-size: 1.1rem; }
-.expertise-card h3 { font-size: 1rem; font-weight: 600; margin-bottom: 6px; }
-.expertise-card p { color: var(--text-body); font-size: 0.85rem; line-height: 1.5; }
-
-/* ===================== FORMATION & CERTIFICATIONS ===================== */
-.formation-heading {
-  text-align: center;
-  margin-bottom: 50px;
-}
-
-.formation-heading h1 { font-size: 2.75rem; font-weight: 800; }
-.formation-heading h1 span { color: var(--accent-2); }
-
-.formation-heading .underline {
-  width: 70px;
-  height: 4px;
-  background: var(--accent-2);
-  margin: 18px auto 24px;
-  border-radius: 2px;
-}
-
-.formation-subtitle {
-  color: var(--text-body);
-  max-width: 620px;
-  margin: 0 auto;
-  line-height: 1.7;
-}
-
-#experience .formation-heading h1 span { color: var(--accent); }
-#experience .formation-heading .underline { background: var(--accent); }
-
-/* --- Formation académique : carte détaillée --- */
-.academic-list {
-  display: flex;
-  flex-direction: column;
-  gap: 24px;
-}
-
-.academic-card {
-  background: var(--card-bg);
-  border: 1px solid var(--border);
-  border-radius: 14px;
-  padding: 40px 44px;
-  transition: border-color 0.2s ease;
-}
-
-.academic-card:hover { border-color: var(--accent-2); }
-
-.academic-top {
-  display: flex;
-  justify-content: space-between;
-  align-items: flex-start;
-  gap: 20px;
-  flex-wrap: wrap;
-  margin-bottom: 6px;
-}
-
-.academic-top h3 { font-size: 1.3rem; font-weight: 700; }
-
-.academic-badge {
-  flex-shrink: 0;
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  border: 1px solid var(--accent-2);
-  color: var(--accent-2);
-  font-size: 0.8rem;
-  font-weight: 600;
-  padding: 6px 14px;
-  border-radius: 999px;
-}
-
-.academic-details-btn {
-  flex-shrink: 0;
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  border: 1px solid var(--accent-2);
-  color: var(--accent-2);
-  background: transparent;
-  font-size: 0.85rem;
-  font-weight: 600;
-  padding: 8px 16px;
-  border-radius: 10px;
-  text-decoration: none;
-  transition: background 0.2s ease, color 0.2s ease;
-}
-
-.academic-details-btn:hover {
-  background: var(--accent-2);
-  color: #fff;
-}
-
-.academic-meta {
-  color: var(--accent-2);
-  font-weight: 600;
-  font-size: 0.95rem;
-  margin-bottom: 4px;
-  display: flex;
-  align-items: center;
-  gap: 8px;
-}
-
-.logo-badge {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 26px;
-  height: 26px;
-  border-radius: 7px;
-  background: #fff;
-  padding: 3px;
-  flex-shrink: 0;
-  overflow: hidden;
-}
-
-.logo-badge img {
-  width: 100%;
-  height: 100%;
-  object-fit: contain;
-}
-
-.academic-place {
-  color: var(--text-body);
-  font-size: 0.9rem;
-}
-
-.academic-label {
-  color: var(--text-body);
-  font-size: 0.75rem;
-  font-weight: 700;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-  margin: 26px 0 12px;
-}
-
-.academic-distinctions {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 10px;
-  margin-bottom: 6px;
-}
-
-.distinction-tag {
-  background: rgba(233, 67, 67, 0.12);
-  color: #f0a5a0;
-  font-size: 0.85rem;
-  font-weight: 500;
-  padding: 7px 16px;
-  border-radius: 999px;
-}
-
-.academic-activities {
-  list-style: none;
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-}
-
-.academic-activities li {
-  display: flex;
-  align-items: flex-start;
-  gap: 8px;
-  color: var(--text-body);
-  font-size: 0.92rem;
-  line-height: 1.6;
-}
-
-.academic-activities li::before {
-  content: "›";
-  color: var(--accent-2);
-  font-weight: 800;
-  flex-shrink: 0;
-}
-
-/* --- Certifications : grille de cartes --- */
-.cert-grid {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 26px;
-}
-
-.cert-card {
-  background: var(--card-bg);
-  border: 1px solid var(--border);
-  border-radius: 14px;
-  padding: 34px 26px;
-  text-align: center;
-  transition: transform 0.2s ease, border-color 0.2s ease;
-}
-
-.cert-card:hover {
-  transform: translateY(-4px);
-  border-color: var(--accent);
-}
-
-.cert-icon {
-  width: 58px;
-  height: 58px;
-  border-radius: 50%;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  margin: 0 auto 20px;
-  color: #fff;
-  font-weight: 800;
-  font-size: 1.2rem;
-}
-
-.cert-icon svg {
-  width: 26px;
-  height: 26px;
-  fill: none;
-  stroke: #fff;
-  stroke-width: 1.8;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-}
-
-.cert-icon-ai { background: linear-gradient(135deg, var(--accent), var(--accent-2)); }
-.cert-icon-cisco { background: linear-gradient(135deg, #4a4a4f, #2c2c30); }
-.cert-icon-google { background: linear-gradient(135deg, var(--accent-2), var(--accent)); }
-
-.cert-card h3 { font-size: 1.08rem; font-weight: 700; margin-bottom: 4px; }
-.cert-issuer { color: var(--accent-2); font-size: 0.9rem; font-weight: 600; margin-bottom: 2px; }
-.cert-dates { color: var(--text-body); font-size: 0.8rem; margin-bottom: 16px; }
-.cert-desc { color: var(--text-body); font-size: 0.88rem; line-height: 1.6; }
-
-
-/* ===================== NAVBAR ===================== */
-.navbar {
-  position: fixed;
-  bottom: 28px;
-  left: 50%;
-  transform: translateX(-50%);
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  background: rgba(28, 28, 30, 0.65);
-  backdrop-filter: blur(14px);
-  -webkit-backdrop-filter: blur(14px);
-  padding: 12px 16px;
-  border: 1px solid rgba(255, 255, 255, 0.08);
-  border-radius: 20px;
-  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
-  z-index: 1000;
-}
-
-.navbar a {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 44px;
-  height: 44px;
-  border-radius: 12px;
-  color: var(--icon-default);
-  text-decoration: none;
-  transition: background 0.2s ease, color 0.2s ease, transform 0.15s ease;
-}
-
-.navbar a svg {
-  width: 22px;
-  height: 22px;
-  stroke: currentColor;
-  fill: none;
-  stroke-width: 1.8;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-}
-
-.navbar a:hover { background: rgba(255, 255, 255, 0.1); }
-
-.navbar a.active {
-  position: relative;
-  background: var(--accent);
-  color: #fff;
-  transform: scale(1.05);
-  box-shadow: 0 0 18px rgba(233, 67, 67, 0.85), 0 0 40px rgba(233, 67, 67, 0.5);
-}
-
-.navbar a.active svg { fill: currentColor; stroke: none; }
-
-/* ===================== SCROLLBAR PERSONNALISÉE ===================== */
-html {
-  scrollbar-width: thin;
-  scrollbar-color: var(--scrollbar-thumb) var(--scrollbar-track);
-}
-
-/* Vertical scrollbar - follows Light / Dark mode */
-::-webkit-scrollbar {
-  width: 10px;
-}
-
-::-webkit-scrollbar-track {
-  background: var(--scrollbar-track);
-  transition: background 0.3s ease;
-}
-
-::-webkit-scrollbar-thumb {
-  background: var(--scrollbar-thumb);
-  border-radius: 10px;
-  border: 2px solid var(--scrollbar-track);
-  transition: background 0.3s ease, border-color 0.3s ease;
-}
-
-::-webkit-scrollbar-thumb:hover {
-  background: var(--scrollbar-thumb-hover);
-}
-
-/* ===================== PRELOADER ===================== */
-.preloader {
-  position: fixed;
-  inset: 0;
-  background: var(--bg);
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 20px;
-  z-index: 3000;
-  transition: opacity 0.6s ease, visibility 0.6s ease;
-}
-
-.preloader.hidden {
-  opacity: 0;
-  visibility: hidden;
-  pointer-events: none;
-}
-
-.preloader-ring {
-  width: 56px;
-  height: 56px;
-  border-radius: 50%;
-  border: 3px solid var(--border);
-  border-top-color: var(--accent);
-  box-shadow: 0 0 20px rgba(233, 67, 67, 0.4);
-  animation: preloaderSpin 0.9s linear infinite;
-}
-
-.preloader-label {
-  color: var(--text-body);
-  font-size: 0.85rem;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-}
-
-@keyframes preloaderSpin {
-  to { transform: rotate(360deg); }
-}
-
-.navbar a.active::before {
-  content: "";
-  position: absolute;
-  left: 50%;
-  top: 50%;
-  width: 70px;
-  height: 70px;
-  transform: translate(-50%, -50%);
-  background: radial-gradient(circle, var(--accent) 0%, rgba(233, 67, 67, 0) 70%);
-  filter: blur(14px);
-  opacity: 0.9;
-  z-index: -1;
-  animation: navGlow 2.4s ease-in-out infinite;
-}
-
-@keyframes navGlow {
-  0%, 100% { opacity: 0.7; transform: translate(-50%, -50%) scale(0.9); }
-  50% { opacity: 1; transform: translate(-50%, -50%) scale(1.15); }
-}
-
-/* ===================== FOOTER ===================== */
-.site-footer {
-  max-width: 1100px;
-  margin: 0 auto;
-  padding: 20px 20px 100px;
-}
-
-.cta-block {
-  text-align: center;
-  padding-bottom: 70px;
-  border-bottom: 1px solid var(--border);
-  margin-bottom: 60px;
-}
-
-.cta-block h2 {
-  font-size: 2.2rem;
-  font-weight: 800;
-  margin-bottom: 16px;
-}
-
-.cta-block h2 span { color: var(--accent); }
-
-.cta-block p {
-  color: var(--text-body);
-  max-width: 520px;
-  margin: 0 auto 34px;
-  line-height: 1.7;
-}
-
-.cta-buttons {
-  display: flex;
-  justify-content: center;
-  gap: 16px;
-  flex-wrap: wrap;
-}
-
-.footer-grid {
-  display: grid;
-  grid-template-columns: 1.4fr 1fr 1fr 1fr;
-  gap: 40px;
-  margin-bottom: 50px;
-}
-
-.footer-col h3 {
-  font-size: 1.4rem;
-  font-weight: 800;
-  margin-bottom: 14px;
-}
-
-.footer-col h3 span { color: var(--accent); }
-
-.footer-col h4 {
-  font-size: 1rem;
-  font-weight: 700;
-  margin-bottom: 20px;
-  color: var(--text-main);
-}
-
-.footer-col p {
-  color: var(--text-body);
-  font-size: 0.92rem;
-  line-height: 1.7;
-  margin-bottom: 22px;
-}
-
-.footer-col a {
-  display: block;
-  color: var(--text-body);
-  text-decoration: none;
-  font-size: 0.92rem;
-  margin-bottom: 14px;
-  transition: color 0.2s ease;
-}
-
-.footer-col a:hover { color: var(--accent); }
-
-.footer-col a i { width: 16px; margin-right: 4px; color: var(--accent-2); }
-
-.footer-socials {
-  display: flex;
-  gap: 12px;
-}
-
-.footer-socials a {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 2.6rem;
-  height: 2.6rem;
-  border-radius: 10px;
-  background: #232326;
-  color: var(--accent);
-  margin: 0;
-  transition: background 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
-}
-
-.footer-socials a:hover {
-  background-color: #b74b4b;
-  color: #000;
-  transform: scale(1.1) translateY(-3px);
-  box-shadow: 0 0 20px #b74b4b;
-}
-
-.footer-bottom {
-  text-align: center;
-  padding-top: 34px;
-  border-top: 1px solid var(--border);
-}
-
-.footer-bottom p {
-  color: var(--text-body);
-  font-size: 0.88rem;
-}
-
-/* ===================== RESPONSIVE ===================== */
-@media (max-width: 900px) {
-  .about-grid,
-  .cert-grid { grid-template-columns: 1fr; }
-  .expertise-grid { grid-template-columns: repeat(2, 1fr); }
-  .footer-grid { grid-template-columns: 1fr 1fr; }
-  #about .section-title { font-size: 1.7rem; }
-}
-
-@media (max-width: 600px) {
-  .profile-name { font-size: 2rem; }
-  .about-heading h1,
-  .formation-heading h1 { font-size: 2.1rem; }
-  .expertise-grid { grid-template-columns: 1fr; }
-  .academic-card { padding: 26px 22px; }
-  .navbar { gap: 10px; padding: 10px 14px; }
-  .navbar a { width: 38px; height: 38px; }
-  .footer-grid { grid-template-columns: 1fr; gap: 34px; }
-  .cta-block h2 { font-size: 1.7rem; }
-  .language-switcher { top: 12px; right: 12px; padding: 6px 10px; }
-}
-
-
-/* ===================== DARK / LIGHT MODE TOGGLE ===================== */
-
-:root {
-  --theme-shadow: rgba(20, 24, 28, 0.14);
-}
-
-body {
-  transition: background-color 0.3s ease, color 0.3s ease;
-}
-
-.theme-toggle {
-  position: fixed;
-  top: 20px;
-  right: 205px;
-  z-index: 1500;
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  padding: 9px 14px;
-  border: 1px solid var(--border);
-  border-radius: 999px;
-  background: var(--card-bg);
-  color: var(--text-main);
-  box-shadow: 0 8px 24px var(--theme-shadow);
-  cursor: pointer;
-  font: inherit;
-  font-size: 13px;
-  font-weight: 700;
-  transition: all 0.25s ease;
-}
-
-.theme-toggle:hover {
-  color: var(--accent);
-  border-color: var(--accent);
-  transform: translateY(-1px);
-}
-
-.theme-toggle i {
-  color: var(--accent);
-}
-
-html.dark-mode {
-  --scrollbar-track: #121214;
-  --scrollbar-thumb: #e94343;
-  --scrollbar-thumb-hover: #b8302c;
-}
-
-body.dark-mode {
-  --bg: #121214;
-  --card-bg: #1c1c1e;
-  --border: #2c2c30;
-  --text-main: #ffffff;
-  --text-body: #a9b1bb;
-  --icon-default: #e6e6e6;
-  --theme-shadow: rgba(0, 0, 0, 0.4);
-}
-
-body.dark-mode .language-switcher,
-body.dark-mode .navbar {
-  background: rgba(28, 28, 30, 0.65);
-  border-color: rgba(255, 255, 255, 0.08);
-}
-
-body.dark-mode .language-switcher .lang-btn:hover,
-body.dark-mode .navbar a:hover {
-  background: rgba(255, 255, 255, 0.05);
-}
-
-body.dark-mode .profile-title {
-  color: #d7dbe0;
-}
-
-body.dark-mode .social-icons a,
-body.dark-mode .footer-socials a {
-  background: #232326;
-  border-color: transparent;
-}
-
-body.dark-mode .social-icons a:hover,
-body.dark-mode .footer-socials a:hover {
-  background-color: #b74b4b;
-  color: #000;
-  box-shadow: 0 0 20px #b74b4b;
-}
-
-@media (max-width: 600px) {
-  .theme-toggle {
-    top: 58px;
-    right: 12px;
-    padding: 7px 10px;
-  }
-}
-
-
-/* Navigation labels for FR / EN */
-.navbar a {
-  width: auto;
-  min-width: 44px;
-  padding: 0 10px;
-  gap: 7px;
-}
-
-.navbar .nav-label {
-  font-size: 0.78rem;
-  font-weight: 700;
-  white-space: nowrap;
-}
-
-@media (max-width: 600px) {
-  .navbar a {
-    width: 38px;
-    min-width: 38px;
-    padding: 0;
-  }
-
-  .navbar .nav-label {
-    display: none;
-  }
-}
-
-/* ===================== LIGHT MODE ===================== */
-/* Converted from the original dark theme while preserving the existing layout. */
-
-.language-switcher {
-  background: rgba(255, 255, 255, 0.82);
-  border-color: rgba(20, 24, 28, 0.10);
-  box-shadow: 0 8px 24px rgba(20, 24, 28, 0.08);
-}
-
-.language-switcher .lang-btn:hover {
-  background: rgba(20, 24, 28, 0.05);
-}
-
-.profile-title {
-  color: #34383d;
-}
-
-.social-icons a,
-.footer-socials a {
-  background: #f0f1f3;
-  color: var(--accent);
-  border: 1px solid var(--border);
-}
-
-.social-icons a:hover,
-.footer-socials a:hover {
-  background-color: #f7d6d4;
-  color: #8f2220;
-  box-shadow: 0 0 20px rgba(183, 75, 75, 0.22);
-}
-
-.navbar {
-  background: rgba(255, 255, 255, 0.82);
-  border-color: rgba(20, 24, 28, 0.10);
-  box-shadow: 0 10px 30px rgba(20, 24, 28, 0.14);
-}
-
-.navbar a:hover {
-  background: rgba(20, 24, 28, 0.06);
-}
-
-.cert-icon-cisco {
-  background: linear-gradient(135deg, #8b8d92, #5f6268);
-}
-
-.distinction-tag {
-  color: #a12e2b;
-  background: rgba(233, 67, 67, 0.10);
-}
-
-::selection {
-  background: rgba(233, 67, 67, 0.20);
-  color: var(--text-main);
-}
-
-
-/* Bilingual navigation */
-.navbar {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 6px;
-}
-
-.navbar .nav-link {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 7px;
-  width: auto;
-  min-width: 0;
-  padding: 9px 12px;
-  white-space: nowrap;
-}
-
-.navbar .nav-label {
-  display: inline;
-  font-size: 0.78rem;
-  font-weight: 700;
-}
-
-@media (max-width: 700px) {
-  .navbar {
-    gap: 2px;
-  }
-
-  .navbar .nav-link {
-    padding: 8px;
-  }
-
-  .navbar .nav-label {
-    display: none;
-  }
-}
-
-
-/* Responsive sizing — no global browser-style zoom */
-html {
-  font-size: 16px;
-}
-
-
-/* Certification logos */
-.cert-icon.cert-logo {
-  background: #fff;
-  padding: 8px;
-  overflow: hidden;
-}
-
-.cert-icon.cert-logo img {
-  width: 100%;
-  height: 100%;
-  object-fit: contain;
-  display: block;
-  border-radius: 8px;
-}
-
-
-.cert-view-btn {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 8px;
-  margin-top: 18px;
-  padding: 9px 16px;
-  border: 1px solid var(--accent);
-  border-radius: 999px;
-  color: var(--accent);
-  background: transparent;
-  text-decoration: none;
-  font-size: 0.85rem;
-  font-weight: 700;
-  transition: all 0.25s ease;
-}
-
-.cert-view-btn:hover {
-  background: var(--accent);
-  color: #fff;
-  transform: translateY(-2px);
-}
-
-
-/* About title in red */
-.about-main-title {
-  color: #ff3b3b !important;
-  text-transform: uppercase;
-  font-weight: 800;
-  letter-spacing: 1px;
-}
-.about-main-title::after {
-  background: #ff3b3b !important;
-}
-
-
-/* =========================================================
-   RESPONSIVE / MOBILE / TABLET / DESKTOP
-   Smooth, flexible layout
-   ========================================================= */
-
-html {
-  width: 100%;
-  overflow-x: hidden;
-  -webkit-text-size-adjust: 100%;
-}
-
-body {
-  width: 100%;
-  max-width: 100%;
-  overflow-x: hidden;
-  min-width: 0;
-}
-
-img, svg, video {
-  max-width: 100%;
-}
-
-.page {
-  width: min(100%, 1100px);
-  padding-left: clamp(16px, 4vw, 40px);
-  padding-right: clamp(16px, 4vw, 40px);
-}
-
-/* Hero */
-#home {
-  min-height: auto;
-}
-
-#home .profile {
-  width: 100%;
-  max-width: 850px;
-  margin: 0 auto;
-  padding: 20px clamp(12px, 3vw, 40px);
-}
-
-.profile-name {
-  font-size: clamp(2rem, 6vw, 4rem);
-  line-height: 1.08;
-  overflow-wrap: anywhere;
-}
-
-.profile-title {
-  font-size: clamp(1rem, 2.5vw, 1.35rem);
-  line-height: 1.45;
-  max-width: 850px;
-  margin-left: auto;
-  margin-right: auto;
-  overflow-wrap: anywhere;
-}
-
-.profile-desc {
-  width: min(100%, 760px);
-  margin-left: auto;
-  margin-right: auto;
-  font-size: clamp(.95rem, 2vw, 1.05rem);
-  line-height: 1.75;
-  overflow-wrap: anywhere;
-}
-
-.profile-buttons {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 12px;
-  width: 100%;
-}
-
-.profile-buttons .btn {
-  min-height: 44px;
-  max-width: 100%;
-}
-
-.social-icons {
-  display: flex;
-  justify-content: center;
-  flex-wrap: wrap;
-}
-
-/* Section titles */
-.section-title,
-#about .section-title {
-  font-size: clamp(1.5rem, 4vw, 2rem);
-  line-height: 1.25;
-  margin-top: clamp(36px, 7vw, 60px);
-  margin-bottom: clamp(24px, 5vw, 36px);
-  overflow-wrap: anywhere;
-}
-
-/* About */
-.about-grid {
-  grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
-  gap: clamp(18px, 3vw, 30px);
-  margin-bottom: clamp(50px, 8vw, 90px);
-}
-
-.about-card {
-  min-width: 0;
-  padding: clamp(22px, 4vw, 40px);
-}
-
-.about-card h2 {
-  font-size: clamp(1.15rem, 2.5vw, 1.4rem);
-  line-height: 1.3;
-}
-
-.about-card p {
-  font-size: clamp(.92rem, 1.8vw, 1rem);
-  line-height: 1.75;
-  overflow-wrap: anywhere;
-}
-
-/* Expertise */
-.expertise-grid {
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: clamp(14px, 2.5vw, 26px);
-}
-
-.expertise-card {
-  min-width: 0;
-  padding: clamp(24px, 4vw, 40px) clamp(16px, 2.5vw, 28px);
-}
-
-.expertise-card h3,
-.expertise-card p {
-  overflow-wrap: anywhere;
-}
-
-.expertise-card p {
-  line-height: 1.6;
-}
-
-/* Experience / academic cards */
-.academic-list {
-  width: 100%;
-}
-
-.academic-card {
-  min-width: 0;
-  padding: clamp(22px, 4vw, 40px) clamp(18px, 4vw, 44px);
-}
-
-.academic-top h3 {
-  min-width: 0;
-  font-size: clamp(1.05rem, 2.5vw, 1.3rem);
-  line-height: 1.35;
-  overflow-wrap: anywhere;
-}
-
-.academic-meta,
-.academic-place,
-.academic-label,
-.academic-activities {
-  overflow-wrap: anywhere;
-  word-break: normal;
-}
-
-.academic-meta {
-  line-height: 1.6;
-}
-
-.academic-activities {
-  padding-left: 1.2rem;
-}
-
-.academic-activities li {
-  margin-bottom: 8px;
-  line-height: 1.6;
-}
-
-/* Logos */
-.logo-badge {
-  flex-shrink: 0;
-}
-
-.logo-badge img {
-  max-width: 100%;
-  object-fit: contain;
-}
-
-/* Certifications */
-.cert-grid {
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: clamp(14px, 2.5vw, 26px);
-}
-
-.cert-card {
-  min-width: 0;
-  padding: clamp(22px, 3vw, 34px) clamp(16px, 2.5vw, 26px);
-}
-
-.cert-card h3,
-.cert-desc,
-.cert-dates,
-.cert-issuer {
-  overflow-wrap: anywhere;
-}
-
-.cert-view-btn {
-  max-width: 100%;
-  min-height: 44px;
-  white-space: normal;
-}
-
-/* Footer */
-.footer-grid {
-  grid-template-columns: minmax(0, 1.4fr) repeat(3, minmax(0, 1fr));
-  gap: clamp(22px, 4vw, 40px);
-}
-
-.footer-col {
-  min-width: 0;
-}
-
-.footer-col p,
-.footer-col a {
-  overflow-wrap: anywhere;
-}
-
-/* Fixed controls */
-.language-switcher,
-.theme-toggle {
-  max-width: calc(100vw - 24px);
-}
-
-.language-switcher {
-  right: 12px;
-}
-
-.theme-toggle {
-  right: 190px;
-}
-
-/* Prevent fixed navigation from becoming too wide */
-.navbar {
-  max-width: calc(100vw - 24px);
-}
-
-/* ---------------- TABLET ---------------- */
-@media (max-width: 900px) {
-  .page {
-    padding-top: 70px;
-    padding-bottom: 70px;
-  }
-
-  .about-grid {
-    grid-template-columns: 1fr;
-  }
-
-  .expertise-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-
-  .cert-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-
-  .footer-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-
-  .navbar {
-    gap: 3px;
-    padding: 9px 10px;
-    bottom: 18px;
-  }
-
-  .navbar .nav-link {
-    min-width: 42px;
-    padding: 8px 9px;
-  }
-
-  .navbar .nav-label {
-    display: none;
-  }
-}
-
-/* ---------------- MOBILE ---------------- */
-@media (max-width: 600px) {
-  html {
-    font-size: 15px;
-  }
-
-  .page {
-    padding-top: 54px;
-    padding-bottom: 54px;
-  }
-
-  #home .profile {
-    padding: 12px 4px;
-  }
-
-  .profile-img {
-    width: clamp(130px, 42vw, 175px);
-    height: clamp(130px, 42vw, 175px);
-    margin-bottom: 24px;
-  }
-
-  .profile-buttons {
-    flex-direction: column;
-    align-items: stretch;
-    width: min(100%, 360px);
-    margin-left: auto;
-    margin-right: auto;
-  }
-
-  .profile-buttons .btn {
-    width: 100%;
-    justify-content: center;
-  }
-
-  .expertise-grid,
-  .cert-grid,
-  .footer-grid {
-    grid-template-columns: 1fr;
-  }
-
-  .expertise-card {
-    padding: 26px 20px;
-  }
-
-  .academic-top {
-    flex-direction: column;
-    align-items: stretch;
-    gap: 12px;
-  }
-
-  .academic-top .academic-details-btn,
-  .academic-top .academic-badge {
-    align-self: flex-start;
-  }
-
-  .academic-card {
-    border-radius: 12px;
-  }
-
-  .academic-distinctions {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 8px;
-  }
-
-  .distinction-tag {
-    max-width: 100%;
-    white-space: normal;
-    overflow-wrap: anywhere;
-  }
-
-  /* Keep language + theme controls usable without overlap */
-  .language-switcher {
-    top: 10px;
-    right: 10px;
-    padding: 5px 8px;
-    gap: 4px;
-  }
-
-  .language-switcher .lang-btn {
-    padding: 5px 6px;
-    font-size: 12px;
-  }
-
-  .theme-toggle {
-    top: 54px;
-    right: 10px;
-    padding: 7px 9px;
-    font-size: 12px;
-  }
-
-  /* Bottom navigation: compact and touch-friendly */
-  .navbar {
-    left: 12px;
-    right: 12px;
-    bottom: max(10px, env(safe-area-inset-bottom));
-    transform: none;
-    width: auto;
-    max-width: none;
-    justify-content: space-around;
-    gap: 2px;
-    padding: 7px 6px;
-    border-radius: 16px;
-  }
-
-  .navbar .nav-link {
-    flex: 1 1 0;
-    min-width: 0;
-    width: auto;
-    height: 42px;
-    padding: 7px 4px;
-  }
-
-  .navbar .nav-link i,
-  .navbar .nav-link svg {
-    font-size: 1rem;
-  }
-
-  .footer-bottom {
-    padding-bottom: 85px;
-  }
-}
-
-/* ---------------- SMALL PHONES ---------------- */
-@media (max-width: 380px) {
-  .page {
-    padding-left: 12px;
-    padding-right: 12px;
-  }
-
-  .profile-name {
-    font-size: 1.8rem;
-  }
-
-  .profile-title {
-    font-size: .95rem;
-  }
-
-  .profile-desc {
-    font-size: .9rem;
-  }
-
-  .language-switcher .lang-btn {
-    font-size: 11px;
-  }
-
-  .navbar {
-    left: 8px;
-    right: 8px;
-  }
-
-  .navbar .nav-link {
-    height: 40px;
-  }
-}
-
-/* Touch devices: avoid hover-only movement */
-@media (hover: none) and (pointer: coarse) {
-  .expertise-card:hover,
-  .cert-card:hover,
-  .cert-view-btn:hover,
-  .theme-toggle:hover {
-    transform: none;
-  }
-
-  .expertise-card,
-  .cert-card,
-  .cert-view-btn,
-  .theme-toggle,
-  .navbar a,
-  .language-switcher .lang-btn {
-    -webkit-tap-highlight-color: transparent;
-  }
-}
-
-/* Accessibility / reduced motion */
-@media (prefers-reduced-motion: reduce) {
-  html {
-    scroll-behavior: auto;
-  }
-
-  *,
-  *::before,
-  *::after {
-    animation-duration: 0.01ms !important;
-    animation-iteration-count: 1 !important;
-    transition-duration: 0.01ms !important;
-  }
-}
-
-/* ===================== CV VERIFICATION MODAL ===================== */
-.cv-modal-overlay {
-  display: none;
-  position: fixed;
-  inset: 0;
-  background: rgba(0, 0, 0, 0.55);
-  align-items: center;
-  justify-content: center;
-  z-index: 2500;
-  padding: 16px;
-}
-
-.cv-modal-overlay.active {
-  display: flex;
-}
-
-.cv-modal {
-  background: var(--bg);
-  border: 1px solid var(--border);
-  border-radius: 16px;
-  padding: 32px;
-  width: 100%;
-  max-width: 380px;
-  position: relative;
-  text-align: center;
-  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
-}
-
-.cv-modal-close {
-  position: absolute;
-  top: 12px;
-  right: 16px;
-  background: none;
-  border: none;
-  font-size: 24px;
-  color: var(--text-body);
-  cursor: pointer;
-  line-height: 1;
-}
-
-.cv-modal h3 {
-  color: var(--accent);
-  margin-bottom: 8px;
-  font-size: 20px;
-}
-
-.cv-modal p {
-  color: var(--text-body);
-  font-size: 14px;
-  margin-bottom: 16px;
-  line-height: 1.6;
-}
-
-.cv-modal input {
-  width: 100%;
-  padding: 12px 14px;
-  border: 1px solid var(--border);
-  border-radius: 10px;
-  font-size: 15px;
-  margin-bottom: 12px;
-  text-align: center;
-  box-sizing: border-box;
-  background: var(--card-bg);
-  color: var(--text-main);
-}
-
-.cv-modal input:focus {
-  outline: none;
-  border-color: var(--accent);
-}
-
-.cv-btn {
-  width: 100%;
-  background: var(--accent);
-  color: #fff;
-  border: none;
-  padding: 12px;
-  border-radius: 999px;
-  font-weight: 600;
-  cursor: pointer;
-  font-size: 15px;
-  transition: background 0.2s ease;
-}
-
-.cv-btn:hover { background: var(--accent-2); }
-
-.cv-btn:disabled {
-  opacity: 0.55;
-  cursor: not-allowed;
-}
-
-.cv-link-btn {
-  background: none;
-  border: none;
-  color: var(--accent);
-  font-size: 13px;
-  margin-top: 10px;
-  cursor: pointer;
-  text-decoration: underline;
-}
-
-.cv-error {
-  color: var(--accent-2);
-  font-size: 13px;
-  min-height: 16px;
-  margin-top: -4px;
-}
-
-
-/* ===================== MEDINOTE AI PROJECT ===================== */
-.project-preview.medinote {
-  background: linear-gradient(135deg, #eef4ff, #ffffff 52%, #eefaf6);
-  padding: 18px;
-}
-
-.project-preview.medinote .medinote-shot {
-  width: 92%;
-  height: 86%;
-  object-fit: cover;
-  object-position: center top;
-  border-radius: 12px;
-  border: 1px solid rgba(66, 84, 180, .16);
-  box-shadow: 0 16px 35px rgba(36, 48, 105, .18);
-  background: #fff;
-  transition: transform .3s ease;
-}
-
-.project-card:hover .project-preview.medinote .medinote-shot {
-  transform: scale(1.025);
-}
-
-.project-preview.medinote .project-preview-icon {
-  width: 48px;
-  height: 48px;
-  right: 18px;
-  bottom: 15px;
-  border-radius: 13px;
-  background: linear-gradient(135deg, #4354c4, #4f9b86);
-  font-size: 1.1rem;
-}
-
-.project-status {
-  display: inline-flex;
-  align-items: center;
-  width: fit-content;
-  margin: 0 0 16px;
-  padding: 6px 12px;
-  border-radius: 999px;
-  background: rgba(233,67,67,.14);
-  color: #e94343;
-  font-size: .76rem;
-  font-weight: 800;
-}
-
-.project-status::before {
-  content: "";
-  width: 7px;
-  height: 7px;
-  margin-right: 7px;
-  border-radius: 50%;
-  background: #e94343;
-}
-
-/* ===================== PROJECT WRITEUP MODAL ===================== */
-.project-modal-overlay {
-  position: fixed; inset: 0; z-index: 10000; display: none;
-  align-items: center; justify-content: center; padding: 24px;
-  background: rgba(0,0,0,.72); backdrop-filter: blur(7px); -webkit-backdrop-filter: blur(7px);
-}
-.project-modal-overlay.active { display: flex; }
-.project-modal {
-  position: relative; width: min(900px,100%); max-height: min(94vh,900px);
-  overflow-y: auto; overflow-x: hidden;
-  background: var(--modal-bg); color: var(--text-main);
-  border: 1px solid var(--modal-border); border-right: 7px solid var(--accent);
-  border-radius: 10px; box-shadow: 0 30px 90px rgba(0,0,0,.42);
-  padding: 28px 24px 34px;
-  scrollbar-width: thin; scrollbar-color: var(--accent) var(--modal-scroll-track);
-}
-.project-modal::-webkit-scrollbar { width: 8px; }
-.project-modal::-webkit-scrollbar-track { background: var(--modal-scroll-track); }
-.project-modal::-webkit-scrollbar-thumb { background: var(--accent); border-radius: 20px; }
-.project-modal::-webkit-scrollbar-thumb:hover { background: var(--accent-2); }
-.project-modal-close {
-  position: sticky; top: 0; float: right; z-index: 2; border: 0;
-  background: transparent; color: var(--text-body); font-size: 1.55rem;
-  line-height: 1; cursor: pointer; padding: 2px 4px;
-}
-.project-modal-close:hover { color: var(--accent); }
-.project-modal h2 { margin: 0 45px 22px 0; color: var(--accent); font-size: clamp(1.15rem,3vw,1.55rem); line-height: 1.35; }
-.project-modal-image {
-  width: 100%; max-height: 500px; object-fit: contain; object-position: center; display: block;
-  border-radius: 10px; background: var(--modal-image-bg); margin-bottom: 22px;
-}
-.project-modal-preview {
-  height: 300px; border-radius: 10px; margin-bottom: 22px; display: grid; place-items: center;
-  background: linear-gradient(135deg, var(--modal-preview-a), var(--modal-preview-b));
-  border: 1px solid var(--modal-border); color: var(--accent); font-size: 4rem;
-}
-.project-modal-grid { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1.35fr); gap: 28px; align-items: start; }
-.project-modal-section h3 { color: var(--accent); font-size: 1rem; margin: 0 0 12px; }
-.project-modal-desc { color: var(--text-body); line-height: 1.65; font-size: .9rem; margin-bottom: 22px; }
-.project-modal-tags { display:flex; flex-wrap:wrap; gap:8px; }
-.project-modal-tag { display:inline-flex; padding:7px 11px; border-radius:999px; background:var(--accent-soft); color:var(--accent-text); border:1px solid var(--accent-border); font-size:.78rem; font-weight:700; }
-.project-modal-results { list-style:none; margin:0; padding:0; display:grid; gap:9px; }
-.project-modal-results li { position:relative; padding-left:21px; color:var(--text-body); font-size:.88rem; line-height:1.5; }
-.project-modal-results li::before { content:"✓"; position:absolute; left:0; color:var(--accent); font-weight:900; }
-body.dark-mode {
-  --modal-bg:#15171b; --modal-border:rgba(255,255,255,.08); --modal-scroll-track:#23252a; --modal-image-bg:#101218;
-  --modal-preview-a:#25272d; --modal-preview-b:#15171b; --accent-soft:rgba(233,67,67,.16); --accent-border:rgba(233,67,67,.25); --accent-text:#f0b1ad;
-}
-body:not(.dark-mode) {
-  --modal-bg:#ffffff; --modal-border:#e1e4e8; --modal-scroll-track:#f0f1f3; --modal-image-bg:#f5f6f8;
-  --modal-preview-a:#f8f9fb; --modal-preview-b:#eef1f5; --accent-soft:rgba(233,67,67,.09); --accent-border:rgba(233,67,67,.22); --accent-text:#a12e2b;
-}
-@media (max-width:650px) {
-  .project-modal-overlay { padding:10px; }
-  .project-modal { padding:22px 16px 28px; border-right-width:5px; }
-  .project-modal-grid { grid-template-columns:1fr; gap:22px; }
-  .project-modal-image, .project-modal-preview { max-height:330px; height:auto; min-height:210px; }
-}
-
-/* ===================== PROJECTS — CARD GRID STYLE ===================== */
-.project-grid {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 24px;
-  align-items: stretch;
-}
-
-.project-card {
-  background: #202124;
-  border: 1px solid #34363a;
-  border-radius: 14px;
-  overflow: hidden;
-  min-width: 0;
-  display: flex;
-  flex-direction: column;
-  transition: transform .25s ease, border-color .25s ease, box-shadow .25s ease;
-}
-
-.project-card:hover {
-  transform: translateY(-5px);
-  border-color: var(--accent);
-  box-shadow: 0 16px 38px rgba(0,0,0,.28), 0 0 24px rgba(233,67,67,.10);
-}
-
-.project-preview {
-  position: relative;
-  height: 205px;
-  overflow: hidden;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  isolation: isolate;
-}
-
-.project-preview::before,
-.project-preview::after {
-  content: "";
-  position: absolute;
-  border-radius: 50%;
-  filter: blur(3px);
-  opacity: .55;
-  z-index: -1;
-}
-
-.project-preview::before {
-  width: 220px;
-  height: 220px;
-  background: rgba(233,67,67,.30);
-  top: -100px;
-  right: -60px;
-}
-
-.project-preview::after {
-  width: 180px;
-  height: 180px;
-  background: rgba(255,255,255,.08);
-  bottom: -100px;
-  left: -40px;
-}
-
-.project-preview.medipro {
-  background: linear-gradient(135deg, #30231d, #5a3027 55%, #1d2024);
-}
-
-.medipro-project-logo {
-  width: min(78%, 310px);
-  height: 175px;
-  object-fit: contain;
-  object-position: center;
-  display: block;
-  position: relative;
-  z-index: 2;
-  filter: drop-shadow(0 10px 20px rgba(0,0,0,.22));
-}
-
-body:not(.dark-mode) .medipro-project-logo {
-  filter: drop-shadow(0 8px 18px rgba(24,55,90,.14));
-}
-
-@media (max-width: 600px) {
-  .medipro-project-logo { width: min(82%, 280px); height: 155px; }
-}
-
-.project-preview.healthcare {
-  background: linear-gradient(135deg, #192b31, #27484c 52%, #202124);
-}
-
-.project-preview.web {
-  background: linear-gradient(135deg, #24252d, #3b2b38 52%, #202124);
-}
-
-.project-window {
-  width: 76%;
-  height: 72%;
-  border: 1px solid rgba(255,255,255,.15);
-  border-radius: 12px;
-  background: rgba(15,16,18,.72);
-  box-shadow: 0 18px 45px rgba(0,0,0,.35);
-  padding: 15px;
-  transform: rotate(-2deg);
-}
-
-.project-window .window-bar {
-  display: flex;
-  gap: 5px;
-  margin-bottom: 14px;
-}
-
-.project-window .window-bar span {
-  width: 7px;
-  height: 7px;
-  border-radius: 50%;
-  background: rgba(255,255,255,.45);
-}
-
-.project-window .window-line {
-  height: 8px;
-  border-radius: 5px;
-  background: rgba(255,255,255,.10);
-  margin: 8px 0;
-}
-
-.project-window .window-line.short { width: 55%; }
-.project-window .window-line.accent { background: rgba(233,67,67,.75); width: 72%; }
-
-.project-preview-icon {
-  position: absolute;
-  width: 62px;
-  height: 62px;
-  border-radius: 16px;
-  display: grid;
-  place-items: center;
-  background: rgba(233,67,67,.96);
-  color: #fff;
-  font-size: 1.45rem;
-  box-shadow: 0 12px 30px rgba(0,0,0,.30);
-  z-index: 2;
-}
-
-.project-card-body {
-  padding: 24px 22px 22px;
-  display: flex;
-  flex-direction: column;
-  flex: 1;
-}
-
-.project-card h3 {
-  font-size: 1.12rem;
-  line-height: 1.35;
-  margin-bottom: 12px;
-  color: #f3f4f5;
-}
-
-.project-link {
-  color: #9da3ab;
-  font-size: .78rem;
-  text-decoration: none;
-  overflow-wrap: anywhere;
-  margin-bottom: 22px;
-}
-
-.project-link:hover { color: var(--accent); }
-
-.project-label {
-  color: #9da3ab;
-  font-size: .72rem;
-  font-weight: 800;
-  letter-spacing: .08em;
-  margin-bottom: 10px;
-}
-
-.project-tags {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 7px;
-  margin-bottom: 20px;
-}
-
-.project-tag {
-  background: rgba(233,67,67,.16);
-  border: 1px solid rgba(233,67,67,.16);
-  color: #f0b1ad;
-  padding: 6px 9px;
-  border-radius: 5px;
-  font-size: .74rem;
-  font-weight: 700;
-}
-
-.project-results {
-  list-style: none;
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-  margin: 0 0 22px;
-}
-
-.project-results li {
-  position: relative;
-  padding-left: 17px;
-  color: #aeb4bc;
-  font-size: .82rem;
-  line-height: 1.5;
-}
-
-.project-results li::before {
-  content: "✓";
-  position: absolute;
-  left: 0;
-  top: 0;
-  color: var(--accent);
-  font-weight: 900;
-}
-
-.project-writeup {
-  margin-top: auto;
-  min-height: 38px;
-  width: 100%;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 9px;
-  border: 1px solid rgba(233,67,67,.55);
-  border-radius: 9px;
-  background: rgba(233,67,67,.13);
-  color: #f2a19d;
-  text-decoration: none;
-  font-size: .82rem;
-  font-weight: 700;
-  transition: background .2s ease, color .2s ease, transform .2s ease;
-}
-
-.project-writeup:hover {
-  background: var(--accent);
-  color: #fff;
-  transform: translateY(-1px);
-}
-
-@media (max-width: 900px) {
-  .project-grid { grid-template-columns: 1fr; }
-}
-
-@media (max-width: 600px) {
-  .project-preview { height: 185px; }
-  .project-card-body { padding: 20px 18px 18px; }
-}
-
-body:not(.dark-mode) .project-card {
-  background: #f8f9fb;
-  border-color: #e3e5e8;
-}
-
-body:not(.dark-mode) .project-card h3 { color: #17181a; }
-body:not(.dark-mode) .project-link,
-body:not(.dark-mode) .project-label,
-body:not(.dark-mode) .project-results li { color: #5f6670; }
-body:not(.dark-mode) .project-tag { color: #a12e2b; }
-body:not(.dark-mode) .project-preview.medipro { background: linear-gradient(135deg, #f7e9e6, #f4d8d4 55%, #eef1f4); }
-body:not(.dark-mode) .project-preview.healthcare { background: linear-gradient(135deg, #eaf4f5, #dceced 52%, #f1f3f5); }
-body:not(.dark-mode) .project-preview.web { background: linear-gradient(135deg, #f0f1f6, #f5e8ed 52%, #eef0f3); }
-body:not(.dark-mode) .project-window { background: rgba(255,255,255,.82); border-color: #d9dde2; box-shadow: 0 14px 35px rgba(30,35,40,.12); }
-body:not(.dark-mode) .project-window .window-bar span { background: #aeb5bd; }
-body:not(.dark-mode) .project-window .window-line { background: #e0e4e8; }
-body:not(.dark-mode) .project-preview::after { background: rgba(255,255,255,.55); }
-
-</style>
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
-
-<style>
-.project-status.completed-status {
-  background: rgba(34, 197, 94, 0.14) !important;
-  color: #22c55e !important;
-  border-color: rgba(34, 197, 94, 0.28) !important;
-}
-
-/* MEDIPRO: Completed badge fully green */
-.project-status.completed-status {
-  background: #22c55e !important;
-  color: #ffffff !important;
-  border-color: #22c55e !important;
-}
-
-.project-status.completed-status::before {
-  background: #ffffff !important;
-}
-</style>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Haitam Tedbir — Digital & AI in Healthcare</title>
+  <meta name="description" content="Haitam Tedbir — Digital & Artificial Intelligence in Healthcare Engineering student. Portfolio, projects, experience, and certifications." />
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  <link rel="icon" type="image/png" href="assets/profile.png" />
 </head>
 <body>
-
-  <!-- ============ PRELOADER ============ -->
-  <div class="preloader" id="preloader">
-    <div class="preloader-ring"></div>
-    <div class="preloader-label">Loading</div>
+  <!-- Loader -->
+  <div class="loader" id="loader">
+    <div class="loader-content">
+      <div class="loader-text"><span>H</span><span>T</span></div>
+      <div class="loader-bar"><div class="loader-bar-fill"></div></div>
+      <div class="loader-status" data-i18n="loader_status">Loading</div>
+    </div>
   </div>
 
-  <!-- ============ LANGUAGE SWITCHER ============ -->
-  <div class="language-switcher">
-    <a href="#" class="lang-btn" id="btn-fr" title="Français" onclick="switchLanguage('fr'); return false;">
-      <svg class="flag-icon" viewBox="0 0 640 480" width="20" height="15">
-        <g fill-rule="evenodd" stroke-width="1pt">
-          <path fill="#fff" d="M0 0h640v480H0z"/>
-          <path fill="#00267f" d="M0 0h213.3v480H0z"/>
-          <path fill="#f31830" d="M426.7 0H640v480H426.7z"/>
-        </g>
-      </svg>
-      <span>FR</span>
-    </a>
-    <span class="divider">|</span>
-    <a href="#" class="lang-btn active" id="btn-en" title="English" onclick="switchLanguage('en'); return false;">
-      <svg class="flag-icon" viewBox="0 0 640 480" width="20" height="15">
-        <path fill="#00247d" d="M0 0h640v480H0z"/>
-        <path fill="#fff" d="m67 0 253 189L573 0h67v50L427 240l213 160v50h-67L320 261 107 450H0v-50l213-160L0 50V0h67z"/>
-        <path fill="#cf142b" d="M27 0l260 195h-40L0 12V0h27zm586 0L353 195h40L640 12V0h-27zM0 468l247-185h40L27 480H0v-12zm640 0L393 283h-40l260 197h27v-12z"/>
-        <path fill="#fff" d="M240 0v480h160V0H240zM0 160v160h640V160H0z"/>
-        <path fill="#cf142b" d="M280 0v480h80V0h-80zM0 200v80h640v-80H0z"/>
-      </svg>
-      <span>EN</span>
-    </a>
+  <!-- Custom cursor -->
+  <div class="cursor"><div class="cursor-dot"></div><div class="cursor-ring"></div></div>
+
+  <!-- Top bar: language + theme -->
+  <div class="top-bar">
+    <div class="lang-switch">
+      <button class="lang-btn active" data-lang="en">EN</button>
+      <button class="lang-btn" data-lang="fr">FR</button>
+    </div>
+    <button class="theme-toggle" id="themeToggle" aria-label="Toggle theme">
+      <i class="fa-solid fa-moon"></i>
+    </button>
   </div>
 
+  <!-- WebGL canvas background -->
+  <canvas id="webglCanvas"></canvas>
+  <div class="bg-grid"></div>
+  <div class="bg-glow glow-1"></div>
+  <div class="bg-glow glow-2"></div>
+  <div class="bg-glow glow-3"></div>
+  <div class="noise"></div>
 
-  <button class="theme-toggle" id="themeToggle" type="button" aria-label="Switch theme" title="Switch theme">
-    <i class="fa-solid fa-lightbulb" id="themeIcon"></i>
-    <span id="themeLabel">Dark</span>
-  </button>
-
-  <!-- ============ PAGE : ACCUEIL / HOME ============ -->
-  <section id="home" class="page active">
-    <div class="profile">
-      <div class="profile-img">
-        <img src="image/ME cv.png" alt="Profile">
-        <span class="badge"><i class="fa-solid fa-shield-halved"></i></span>
-      </div>
-
-      <h1 class="profile-name">Haitam Tedbir</h1>
-      <h3 class="profile-title" data-i18n="hero_subtitle">Digital &amp; Artificial Intelligence in Healthcare Engineering</h3>
-
-      <p class="profile-desc" data-i18n="hero_desc">
-        I'm Haitam Tedbir, a Digital &amp; Artificial Intelligence in Healthcare Engineering
-        student. I'm passionate about technology, artificial intelligence, networking,
-        DevOps, and digital solutions. I'm continuously developing my technical and
-        professional skills through academic projects, internships, and practical
-        experiences.
-      </p>
-
-      <div class="profile-buttons">
-        <a href="#" class="btn btn-filled cv-download-trigger"><i class="fa-solid fa-download"></i> <span data-i18n="btn_cv">Download CV</span></a>
-        <a href="mailto:haitam.tedbir@gmail.com" class="btn btn-outline"><i class="fa-solid fa-envelope"></i> <span data-i18n="btn_contact">Contact Me</span></a>
-      </div>
-
-      <div class="social-icons">
-        <a href="https://www.linkedin.com/in/haitamtedbir/"><i class="fa-brands fa-linkedin-in"></i></a>
-        <a href="https://github.com/haitamtedbir-code"><i class="fa-brands fa-github"></i></a>
-        <a href="https://www.instagram.com/haithemht_/"><i class="fa-brands fa-instagram"></i></a>
-      </div>
+  <!-- Navigation -->
+  <nav class="nav-bottom" aria-label="Main navigation">
+    <div class="container nav-bottom-inner">
+      <a href="#home" class="nav-link active" aria-label="Home"><i class="fa-solid fa-house"></i><span class="nav-label" data-i18n="nav_home">Home</span></a>
+      <a href="#about" class="nav-link" aria-label="About"><i class="fa-solid fa-user"></i><span class="nav-label" data-i18n="nav_about">About</span></a>
+      <a href="#experience" class="nav-link" aria-label="Experience"><i class="fa-solid fa-briefcase"></i><span class="nav-label" data-i18n="nav_experience">Experience</span></a>
+      <a href="#projects" class="nav-link" aria-label="Projects"><i class="fa-solid fa-folder-open"></i><span class="nav-label" data-i18n="nav_projects">Projects</span></a>
+      <a href="#formation" class="nav-link" aria-label="Education"><i class="fa-solid fa-graduation-cap"></i><span class="nav-label" data-i18n="nav_formation">Education</span></a>
+      <a href="#contact" class="nav-link" aria-label="Contact"><i class="fa-solid fa-envelope"></i><span class="nav-label" data-i18n="nav_contact">Contact</span></a>
     </div>
-  </section>
+  </nav>
 
-  <!-- ============ PAGE : À PROPOS / ABOUT ============ -->
-  <section id="about" class="page">
-    <div class="about-heading">
-      <h1 data-i18n="about_title">ABOUT</h1>
-      <div class="underline"></div>
-    </div>
-
-    <div class="about-grid">
-      <div class="about-card">
-        <h2 data-i18n="about_summary_title">Professional Summary</h2>
-        <p data-i18n="about_summary_text">
-          Motivated student in Digital Engineering &amp; AI in Healthcare, with a strong interest in technology, software development, DevOps, virtualization, and cybersecurity. My academic journey enabled me to build strong analytical skills and a real ability to solve complex problems, while my professional experience at Decathlon strengthened my leadership, teamwork, communication, and customer service skills. I love learning new technologies, building real projects, and continuously growing my technical skills.
-        </p>
-      </div>
-      <div class="about-card">
-        <h2 data-i18n="about_why_title">Why Work With Me</h2>
-        <p data-i18n="about_why_text">
-          I bring an analytical and structured approach, driven by a genuine passion for understanding complex systems. I enjoy going beyond the surface, connecting data, and anticipating vulnerabilities. Working with me means collaborating with someone rigorous, curious, and fully invested in every project with real intellectual standards.
-        </p>
-      </div>
-    </div>
-
-    <h2 class="section-title"><span data-i18n="expertise_title">Areas of Expertise</span></h2>
-    <div class="expertise-grid">
-      <div class="expertise-card">
-        <div class="expertise-icon"><i class="fa-brands fa-html5"></i></div>
-        <h3>HTML</h3>
-        <p data-i18n="skill_html">Semantic structuring of modern, accessible web pages</p>
-      </div>
-      <div class="expertise-card">
-        <div class="expertise-icon"><i class="fa-brands fa-css3-alt"></i></div>
-        <h3>CSS</h3>
-        <p data-i18n="skill_css">Styling, responsive design, and interface animations</p>
-      </div>
-      <div class="expertise-card">
-        <div class="expertise-icon"><i class="fa-brands fa-js"></i></div>
-        <h3>JavaScript</h3>
-        <p data-i18n="skill_js">Development of dynamic client-side interactions</p>
-      </div>
-      <div class="expertise-card">
-        <div class="expertise-icon"><i class="fa-brands fa-python"></i></div>
-        <h3>Python</h3>
-        <p data-i18n="skill_python">Scripts, automation, and AI projects</p>
-      </div>
-      <div class="expertise-card">
-        <div class="expertise-icon"><i class="fa-solid fa-robot"></i></div>
-        <h3 data-i18n="skill_ml_title">Machine Learning</h3>
-        <p data-i18n="skill_ml">Designing predictive models and processing data</p>
-      </div>
-      <div class="expertise-card">
-        <div class="expertise-icon">
-          <svg viewBox="0 0 24 24"><rect x="4" y="4" width="6" height="6" rx="1"/><rect x="14" y="4" width="6" height="6" rx="1"/><rect x="9" y="14" width="6" height="6" rx="1"/><path d="M7 10v2h10v-2M12 14v-2"/></svg>
+  <!-- HERO -->
+  <section class="hero" id="home">
+    <div class="container hero-inner">
+      <div class="hero-content">
+        <div class="hero-meta">
+          <span class="hero-status">
+            <span class="status-dot"></span>
+            <span data-i18n="hero_status">Available for opportunities</span>
+          </span>
         </div>
-        <h3 data-i18n="skill_netsec_title">Network Security</h3>
-        <p data-i18n="skill_netsec">Hardening and monitoring of infrastructure</p>
-      </div>
-    </div>
-  </section>
-
-  <!-- ============ PAGE : EXPÉRIENCE PROFESSIONNELLE / EXPERIENCE ============ -->
-  <section id="experience" class="page">
-    <div class="formation-heading">
-      <h1 data-i18n="exp_title">Work Experience</h1>
-      <div class="underline"></div>
-      <p class="formation-subtitle" data-i18n="exp_subtitle">
-        A diverse background spanning web development, team management, and technical support.
-      </p>
-    </div>
-
-    <div class="academic-list">
-      <div class="academic-card">
-        <div class="academic-top">
-          <h3>IT &amp; Digital Solutions</h3>
+        <h1 class="hero-title">
+          <span class="title-line"><span class="word">Haitam</span></span>
+          <span class="title-line"><span class="word grad-text">Tedbir</span></span>
+        </h1>
+        <h3 class="hero-role" data-i18n="hero_subtitle">Digital & Artificial Intelligence in Healthcare Engineering</h3>
+        <p class="hero-sub" data-i18n="hero_desc">I'm Haitam Tedbir, a Digital & Artificial Intelligence in Healthcare Engineering student. I'm passionate about technology, artificial intelligence, networking, DevOps, and digital solutions. I'm continuously developing my technical and professional skills through academic projects, internships, and practical experiences.</p>
+        <div class="hero-actions">
+          <a href="mailto:haitam.tedbir@gmail.com" class="btn btn-primary">
+            <i class="fa-solid fa-envelope"></i>
+            <span data-i18n="hero_cta_contact">Contact Me</span>
+            <span class="btn-arrow">→</span>
+          </a>
+          <a href="assets/haitam-tedbir-cv-en.pdf" class="btn btn-ghost cv-download" download>
+            <i class="fa-solid fa-file-arrow-down"></i>
+            <span data-i18n="hero_cta_cv">Download CV</span>
+          </a>
+          <a href="https://www.linkedin.com/in/haitamtedbir/" target="_blank" rel="noopener" class="btn btn-ghost">
+            <i class="fa-brands fa-linkedin-in"></i>
+            <span>LinkedIn</span>
+          </a>
         </div>
-        <p class="academic-meta"><span class="logo-badge"><img src="image/octicode-logo-solo.png" alt="OctiCode"></span> OctiCode · <span data-i18n="job_internship">Internship</span> · Aug 2026 — <span data-i18n="present">Present</span></p>
-        <p class="academic-place">Casablanca, Morocco</p>
-
-        <p class="academic-label" data-i18n="key_achievements">Key Achievements</p>
-        <ul class="academic-activities">
-          <li data-i18n="job1_l1">Development of responsive web pages with HTML5, CSS3, and JavaScript</li>
-          <li data-i18n="job1_l2">Design and implementation of modern, responsive user interfaces</li>
-          <li data-i18n="job1_l3">Adding interactive features and dynamic elements in JavaScript</li>
-          <li data-i18n="job1_l4">Improving the structure, style, and user experience of the site</li>
-          <li data-i18n="job1_l5">Collaborating on web development projects following front-end best practices</li>
-        </ul>
-      </div>
-
-      <div class="academic-card">
-        <div class="academic-top">
-          <h3 data-i18n="job2_title">Store Pillar (Co-Manager)</h3>
+        <div class="hero-socials">
+          <a href="https://www.linkedin.com/in/haitamtedbir/" target="_blank" rel="noopener" class="social-link" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
+          <a href="https://github.com/haitamtedbir-code" target="_blank" rel="noopener" class="social-link" aria-label="GitHub"><i class="fa-brands fa-github"></i></a>
+          <a href="https://www.instagram.com/haithemht_/" target="_blank" rel="noopener" class="social-link" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
         </div>
-        <p class="academic-meta"><span class="logo-badge"><img src="image/Decathlon-Logo.png" alt="Decathlon"></span> Decathlon · Oct 2024 — <span data-i18n="present">Present</span></p>
-        <p class="academic-place">Mohammedia, Morocco</p>
-
-        <p class="academic-label" data-i18n="key_achievements">Key Achievements</p>
-        <ul class="academic-activities">
-          <li data-i18n="job2_l1">Managing a team (store / department)</li>
-          <li data-i18n="job2_l2">Ensuring the safety of customers and staff</li>
-          <li data-i18n="job2_l3">Tracking and analyzing department performance (revenue, margin, profitability), KPI monitoring, and action plans</li>
-          <li data-i18n="job2_l4">Coaching and training new team members (interns / fixed-term contracts), tracking onboarding and skills development</li>
-          <li data-i18n="job2_l5">Planning and running key commercial events (sales, seasonal campaigns...)</li>
-        </ul>
       </div>
-
-      <div class="academic-card">
-        <div class="academic-top">
-          <h3 data-i18n="job3_title">Video Editor &amp; Content Manager</h3>
-        </div>
-        <p class="academic-meta"><span class="logo-badge"><img src="image/cultination.png" alt="Cultination"></span> Cultination · <span data-i18n="job_freelance">Freelance</span> · Jun 2022 — Oct 2024</p>
-        <p class="academic-place" data-i18n="remote">Remote</p>
-
-        <p class="academic-label" data-i18n="key_achievements">Key Achievements</p>
-        <ul class="academic-activities">
-          <li data-i18n="job3_l1">Using professional software (Adobe Premiere Pro, After Effects) to edit and enhance content</li>
-          <li data-i18n="job3_l2">Adding visual effects, transitions, subtitles, and animations to make videos more engaging</li>
-          <li data-i18n="job3_l3">Collaborating with creative teams (designers, directors, marketers) to produce quality content</li>
-          <li data-i18n="job3_l4">Optimizing videos for different platforms (YouTube, Instagram, TikTok...)</li>
-          <li data-i18n="job3_l5">Managing deadlines and organizing files for efficient production</li>
-        </ul>
-      </div>
-
-      <div class="academic-card">
-        <div class="academic-top">
-          <h3 data-i18n="job4_title">Help Desk</h3>
-        </div>
-        <p class="academic-meta"><span class="logo-badge"><img src="image/prefecture.jpg" alt="Prefecture of Mohammedia"></span> Prefecture of Mohammedia · <span data-i18n="job_internship">Internship</span> · Apr 2022 — Jun 2022</p>
-        <p class="academic-place">Mohammedia, Morocco</p>
-
-        <p class="academic-label" data-i18n="key_achievements">Key Achievements</p>
-        <ul class="academic-activities">
-          <li data-i18n="job4_l1">Technical support for users: diagnosing and resolving IT issues</li>
-          <li data-i18n="job4_l2">Installing, configuring, and maintaining workstations, printers, and peripherals</li>
-          <li data-i18n="job4_l3">Managing network operations: diagnosing and resolving connectivity issues, configuring switches and routers</li>
-          <li data-i18n="job4_l4">Windows Server administration: managing user accounts, network shares, and access rights</li>
-          <li data-i18n="job4_l5">Updating and maintaining software: installing applications and ensuring system compliance</li>
-        </ul>
-      </div>
-    </div>
-  </section>
-
-
-  <!-- ============ PAGE : PROJETS / PROJECTS ============ -->
-  <section id="projects" class="page">
-    <div class="formation-heading">
-      <h1 data-i18n="projects_title">Projects</h1>
-      <div class="underline"></div>
-      <p class="formation-subtitle" data-i18n="projects_subtitle">
-        Selected academic and digital projects showcasing my technical skills.
-      </p>
-    </div>
-
-    <div class="project-grid">
-      <article class="project-card medinote-project-card">
-        <div class="project-preview medinote">
-          <img class="medinote-shot" src="image/medinote-ai.png" alt="MediNOTE AI healthcare documentation interface">
-          <div class="project-preview-icon"><i class="fa-solid fa-notes-medical"></i></div>
-        </div>
-        <div class="project-card-body">
-          <span class="project-status" data-i18n="medinote_status">In Progress</span>
-          <h3 data-i18n="medinote_title">MediNOTE AI — Medical Documentation Assistant</h3>
-          <a class="project-link" href="#">AI &amp; Healthcare · Audio to Medical Notes</a>
-          <div class="project-label" data-i18n="tech_stack">TECH STACK</div>
-          <div class="project-tags">
-            <span class="project-tag">Python</span>
-            <span class="project-tag">AI</span>
-            <span class="project-tag">Speech-to-Text</span>
-            <span class="project-tag">NLP</span>
-            <span class="project-tag">Healthcare</span>
-            <span class="project-tag">Web App</span>
+      <div class="hero-visual">
+        <div class="hero-portrait">
+          <div class="portrait-avatar">
+            <img src="assets/profile-landing.jpg" alt="Portrait professionnel de Haitam Tedbir" />
           </div>
-          <div class="project-label" data-i18n="key_results">KEY RESULTS</div>
-          <ul class="project-results">
-            <li data-i18n="medinote_result1">Transforms consultation audio into structured medical notes</li>
-            <li data-i18n="medinote_result2">Reduces manual documentation time for healthcare professionals</li>
-            <li data-i18n="medinote_result3">Organizes clinical information into a clear and readable format</li>
-            <li data-i18n="medinote_result4">Designed with a simple and professional healthcare interface</li>
-            <li data-i18n="medinote_result5">Project focused on AI applied to digital healthcare</li>
+        </div>
+        <div class="hero-floats">
+          <div class="float-badge badge-1"><i class="fa-solid fa-code"></i> HTML · CSS · JS</div>
+          <div class="float-badge badge-2"><i class="fa-solid fa-robot"></i> AI · ML</div>
+          <div class="float-badge badge-3"><i class="fa-solid fa-network-wired"></i> DevOps</div>
+        </div>
+      </div>
+    </div>
+    <div class="scroll-indicator">
+      <span data-i18n="hero_scroll">Scroll</span>
+      <div class="scroll-line"></div>
+    </div>
+  </section>
+
+  <!-- Marquee -->
+  <div class="hero-marquee">
+    <div class="marquee-track">
+      <span>Digital Engineering</span><span>◆</span>
+      <span>Artificial Intelligence</span><span>◆</span>
+      <span>Healthcare Tech</span><span>◆</span>
+      <span>Web Development</span><span>◆</span>
+      <span>Machine Learning</span><span>◆</span>
+      <span>DevOps</span><span>◆</span>
+      <span>Cybersecurity</span><span>◆</span>
+      <span>Network Security</span><span>◆</span>
+      <span>Python</span><span>◆</span>
+      <!-- duplicate for seamless loop -->
+      <span>Digital Engineering</span><span>◆</span>
+      <span>Artificial Intelligence</span><span>◆</span>
+      <span>Healthcare Tech</span><span>◆</span>
+      <span>Web Development</span><span>◆</span>
+      <span>Machine Learning</span><span>◆</span>
+      <span>DevOps</span><span>◆</span>
+      <span>Cybersecurity</span><span>◆</span>
+      <span>Network Security</span><span>◆</span>
+      <span>Python</span><span>◆</span>
+    </div>
+  </div>
+
+  <!-- ABOUT -->
+  <section class="about section" id="about">
+    <div class="container">
+      <div class="section-head reveal">
+        <div class="section-tag" data-i18n="about_tag">About</div>
+        <h2 class="section-title">
+          <span data-i18n="about_title_1">Engineering intelligence</span>
+          <span class="grad-text italic" data-i18n="about_title_2">for healthcare & beyond</span>
+        </h2>
+      </div>
+      <div class="about-grid">
+        <div class="reveal">
+          <h3 class="about-sub" data-i18n="about_sub1">Professional Summary</h3>
+          <div class="about-body">
+            <p data-i18n="about_p1">Motivated student in Digital Engineering & AI in Healthcare, with a strong interest in technology, software development, DevOps, virtualization, and cybersecurity. My academic journey enabled me to build strong analytical skills and a real ability to solve complex problems, while my professional experience at Decathlon strengthened my leadership, teamwork, communication, and customer service skills. I love learning new technologies, building real projects, and continuously growing my technical skills.</p>
+            <h3 class="about-sub" data-i18n="about_sub2">Why Work With Me</h3>
+            <p data-i18n="about_p2">I bring an analytical and structured approach, driven by a genuine passion for understanding complex systems. I enjoy going beyond the surface, connecting data, and anticipating vulnerabilities. Working with me means collaborating with someone rigorous, curious, and fully invested in every project with real intellectual standards.</p>
+          </div>
+          <div class="about-stats">
+            <div class="stat"><div class="stat-num" data-count="4">0</div><div class="stat-label" data-i18n="stat_roles">Roles & Internships</div></div>
+            <div class="stat"><div class="stat-num" data-count="4">0</div><div class="stat-label" data-i18n="stat_projects">Projects</div></div>
+            <div class="stat"><div class="stat-num" data-count="3">0</div><div class="stat-label" data-i18n="stat_certs">Certifications</div></div>
+            <div class="stat"><div class="stat-num" data-count="6">0</div><div class="stat-label" data-i18n="stat_skills">Core Skills</div></div>
+          </div>
+        </div>
+        <div class="reveal">
+          <div class="visual-portrait">
+            <div class="portrait-glow"></div>
+            <div class="portrait-frame">
+              <div class="portrait-grid">
+                <div class="grid-line h"></div><div class="grid-line h"></div>
+                <div class="grid-line v"></div><div class="grid-line v"></div>
+              </div>
+              <div class="portrait-orb">
+                <div class="orb-core"></div>
+                <div class="orb-ring orb-ring-1"></div>
+                <div class="orb-ring orb-ring-2"></div>
+                <div class="orb-ring orb-ring-3"></div>
+              </div>
+              <div class="portrait-tag">
+                <span class="tag-dot"></span>
+                <span>AI · Healthcare · Web</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Areas of Expertise -->
+      <div class="expertise reveal">
+        <h3 class="expertise-title" data-i18n="expertise_title">Areas of Expertise</h3>
+        <div class="services-grid expertise-grid-3">
+          <div class="service-card" data-tilt>
+            <div class="service-icon"><i class="fa-brands fa-html5"></i></div>
+            <h4>HTML</h4>
+            <p data-i18n="exp_html">Semantic structuring of modern, accessible web pages</p>
+            <div class="skill-level"><span class="skill-bar" style="width:92%"></span></div>
+          </div>
+          <div class="service-card" data-tilt>
+            <div class="service-icon"><i class="fa-brands fa-css3-alt"></i></div>
+            <h4>CSS</h4>
+            <p data-i18n="exp_css">Styling, responsive design, and interface animations</p>
+            <div class="skill-level"><span class="skill-bar" style="width:88%"></span></div>
+          </div>
+          <div class="service-card" data-tilt>
+            <div class="service-icon"><i class="fa-brands fa-js"></i></div>
+            <h4>JavaScript</h4>
+            <p data-i18n="exp_js">Development of dynamic client-side interactions</p>
+            <div class="skill-level"><span class="skill-bar" style="width:85%"></span></div>
+          </div>
+          <div class="service-card" data-tilt>
+            <div class="service-icon"><i class="fa-brands fa-python"></i></div>
+            <h4>Python</h4>
+            <p data-i18n="exp_python">Scripts, automation, and AI projects</p>
+            <div class="skill-level"><span class="skill-bar" style="width:90%"></span></div>
+          </div>
+          <div class="service-card" data-tilt>
+            <div class="service-icon"><i class="fa-solid fa-robot"></i></div>
+            <h4 data-i18n="exp_ml_title">Machine Learning</h4>
+            <p data-i18n="exp_ml">Designing predictive models and processing data</p>
+            <div class="skill-level"><span class="skill-bar" style="width:78%"></span></div>
+          </div>
+          <div class="service-card" data-tilt>
+            <div class="service-icon"><i class="fa-solid fa-shield-halved"></i></div>
+            <h4 data-i18n="exp_sec_title">Network Security</h4>
+            <p data-i18n="exp_sec">Hardening and monitoring of infrastructure</p>
+            <div class="skill-level"><span class="skill-bar" style="width:82%"></span></div>
+          </div>
+          <div class="service-card" data-tilt>
+            <div class="service-icon"><i class="fa-solid fa-server"></i></div>
+            <h4>DevOps</h4>
+            <p>Virtualization, server administration, CI/CD pipelines</p>
+            <div class="skill-level"><span class="skill-bar" style="width:75%"></span></div>
+          </div>
+          <div class="service-card" data-tilt>
+            <div class="service-icon"><i class="fa-solid fa-video"></i></div>
+            <h4>Video / Content</h4>
+            <p>Adobe Premiere Pro, After Effects, editing, subtitles</p>
+            <div class="skill-level"><span class="skill-bar" style="width:80%"></span></div>
+          </div>
+          <div class="service-card" data-tilt>
+            <div class="service-icon"><i class="fa-solid fa-network-wired"></i></div>
+            <h4>Cisco / Networking</h4>
+            <p>Switches, routers, Windows Server, network monitoring</p>
+            <div class="skill-level"><span class="skill-bar" style="width:72%"></span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- EXPERIENCE -->
+  <section class="experience section" id="experience">
+    <div class="container">
+      <div class="section-head reveal">
+        <div class="section-tag" data-i18n="exp_tag">Experience</div>
+        <h2 class="section-title">
+          <span data-i18n="exp_title_1">A diverse background in</span>
+          <span class="grad-text" data-i18n="exp_title_2">tech, leadership & creation</span>
+        </h2>
+        <p class="section-sub" data-i18n="exp_sub">A diverse background spanning web development, team management, and technical support.</p>
+      </div>
+      <div class="timeline">
+        <!-- Job 1 -->
+        <div class="timeline-item reveal">
+          <div class="timeline-dot"></div>
+          <div class="timeline-card" data-tilt>
+            <div class="timeline-head">
+              <div class="timeline-meta">
+                <span class="timeline-date">Aug 2026 — <span data-i18n="present">Present</span></span>
+                <span class="timeline-location"><i class="fa-solid fa-location-dot"></i> Casablanca, Morocco</span>
+              </div>
+              <div class="timeline-badge" data-i18n="type_internship">Internship</div>
+            </div>
+            <h3 class="timeline-role">IT & Digital Solutions</h3>
+            <div class="timeline-company"><img src="assets/octicode.png" alt="" /> OctiCode</div>
+            <ul class="timeline-list">
+              <li data-i18n="job1_1">Development of responsive web pages with HTML5, CSS3, and JavaScript</li>
+              <li data-i18n="job1_2">Design and implementation of modern, responsive user interfaces</li>
+              <li data-i18n="job1_3">Adding interactive features and dynamic elements in JavaScript</li>
+              <li data-i18n="job1_4">Improving the structure, style, and user experience of the site</li>
+              <li data-i18n="job1_5">Collaborating on web development projects following front-end best practices</li>
+            </ul>
+          </div>
+        </div>
+        <!-- Job 2 -->
+        <div class="timeline-item reveal">
+          <div class="timeline-dot"></div>
+          <div class="timeline-card" data-tilt>
+            <div class="timeline-head">
+              <div class="timeline-meta">
+                <span class="timeline-date">Oct 2024 — May 2026</span>
+                <span class="timeline-location"><i class="fa-solid fa-location-dot"></i> Mohammedia, Morocco</span>
+              </div>
+              <div class="timeline-badge" data-i18n="type_job">Job</div>
+            </div>
+            <h3 class="timeline-role">Store Pillar (Co-Manager)</h3>
+            <div class="timeline-company"><img src="assets/decathlon.png" alt="" /> Decathlon</div>
+            <ul class="timeline-list">
+              <li data-i18n="job2_1">Managing a team (store / department)</li>
+              <li data-i18n="job2_2">Ensuring the safety of customers and staff</li>
+              <li data-i18n="job2_3">Tracking and analyzing department performance (revenue, margin, profitability), KPI monitoring, and action plans</li>
+              <li data-i18n="job2_4">Coaching and training new team members (interns / fixed-term contracts), tracking onboarding and skills development</li>
+              <li data-i18n="job2_5">Planning and running key commercial events (sales, seasonal campaigns...)</li>
+            </ul>
+          </div>
+        </div>
+        <!-- Job 3 -->
+        <div class="timeline-item reveal">
+          <div class="timeline-dot"></div>
+          <div class="timeline-card" data-tilt>
+            <div class="timeline-head">
+              <div class="timeline-meta">
+                <span class="timeline-date">Jun 2022 — Oct 2024</span>
+                <span class="timeline-location"><i class="fa-solid fa-globe"></i> <span data-i18n="remote">Remote</span></span>
+              </div>
+              <div class="timeline-badge" data-i18n="type_freelance">Freelance</div>
+            </div>
+            <h3 class="timeline-role" data-i18n="job3_title">Video Editor & Content Manager</h3>
+            <div class="timeline-company"><img src="assets/cultination.png" alt="" /> Cultination</div>
+            <ul class="timeline-list">
+              <li data-i18n="job3_1">Using professional software (Adobe Premiere Pro, After Effects) to edit and enhance content</li>
+              <li data-i18n="job3_2">Adding visual effects, transitions, subtitles, and animations to make videos more engaging</li>
+              <li data-i18n="job3_3">Collaborating with creative teams (designers, directors, marketers) to produce quality content</li>
+              <li data-i18n="job3_4">Optimizing videos for different platforms (YouTube, Instagram, TikTok...)</li>
+              <li data-i18n="job3_5">Managing deadlines and organizing files for efficient production</li>
+            </ul>
+          </div>
+        </div>
+        <!-- Job 4 -->
+        <div class="timeline-item reveal">
+          <div class="timeline-dot"></div>
+          <div class="timeline-card" data-tilt>
+            <div class="timeline-head">
+              <div class="timeline-meta">
+                <span class="timeline-date">Apr 2022 — Jun 2022</span>
+                <span class="timeline-location"><i class="fa-solid fa-location-dot"></i> Mohammedia, Morocco</span>
+              </div>
+              <div class="timeline-badge" data-i18n="type_internship">Internship</div>
+            </div>
+            <h3 class="timeline-role">Help Desk</h3>
+            <div class="timeline-company"><img src="assets/prefecture.jpg" alt="" /> <span data-i18n="job4_company">Prefecture of Mohammedia</span></div>
+            <ul class="timeline-list">
+              <li data-i18n="job4_1">Technical support for users: diagnosing and resolving IT issues</li>
+              <li data-i18n="job4_2">Installing, configuring, and maintaining workstations, printers, and peripherals</li>
+              <li data-i18n="job4_3">Managing network operations: diagnosing and resolving connectivity issues, configuring switches and routers</li>
+              <li data-i18n="job4_4">Windows Server administration: managing user accounts, network shares, and access rights</li>
+              <li data-i18n="job4_5">Updating and maintaining software: installing applications and ensuring system compliance</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROJECTS -->
+  <section class="work section" id="projects">
+    <div class="container">
+      <div class="section-head reveal">
+        <div class="section-tag" data-i18n="proj_tag">Projects</div>
+        <h2 class="section-title">
+          <span data-i18n="proj_title_1">Selected work in</span>
+          <span class="grad-text italic" data-i18n="proj_title_2">AI, health & the web</span>
+        </h2>
+        <p class="section-sub" data-i18n="proj_sub">Selected academic and digital projects showcasing my technical skills.</p>
+      </div>
+      <div class="work-grid">
+        <article class="work-card reveal" data-tilt>
+          <div class="work-image work-image-1">
+            <img class="work-photo" src="assets/medinote-ai.png" alt="MediNOTE AI application interface" />
+            <div class="work-image-bg">
+              <div class="work-shape work-shape-1"></div>
+              <div class="work-shape work-shape-2"></div>
+              <div class="project-icon"><i class="fa-solid fa-notes-medical"></i></div>
+            </div>
+            <div class="work-overlay">
+              <div class="work-status in-progress" data-i18n="status_progress">In Progress</div>
+              <div class="work-category">AI & Healthcare · Audio to Medical Notes</div>
+              <h3>MediNOTE AI</h3>
+              <p data-i18n="proj1_desc">Medical Documentation Assistant — transforms consultation audio into structured medical notes.</p>
+              <ul class="service-tags">
+                <li>Python</li><li>AI</li><li>Speech-to-Text</li><li>NLP</li><li>Healthcare</li><li>Web App</li>
+              </ul>
+              <a class="project-link" href="https://medinoteai.netlify.app/" target="_blank" rel="noopener"><span data-i18n="view_project">View project</span> ↗</a>
+            </div>
+          </div>
+        </article>
+        <article class="work-card reveal" data-tilt>
+          <div class="work-image work-image-2">
+            <img class="work-photo" src="assets/medipro.png" alt="MEDIPRO project logo" />
+            <div class="work-image-bg">
+              <div class="work-shape work-shape-3"></div>
+              <div class="work-shape work-shape-4"></div>
+              <div class="project-icon"><i class="fa-solid fa-file-contract"></i></div>
+            </div>
+            <div class="work-overlay">
+              <div class="work-status completed" data-i18n="status_done">Completed</div>
+              <div class="work-category">MEDIPRO · Academic Project</div>
+              <h3>MEDIPRO Public Procurement File</h3>
+              <p data-i18n="proj2_desc">Preparation and structuring of a public procurement file for medical equipment.</p>
+              <ul class="service-tags">
+                <li>Documentation</li><li>Structuring</li><li>Analysis</li><li>Digital Workflow</li>
+              </ul>
+            </div>
+          </div>
+        </article>
+        <article class="work-card reveal" data-tilt>
+          <div class="work-image work-image-3">
+            <img class="work-photo work-photo-contain" src="assets/ai-solution.png" alt="Artificial intelligence project icon" />
+            <div class="work-image-bg">
+              <div class="work-shape work-shape-5"></div>
+              <div class="work-shape work-shape-6"></div>
+              <div class="project-icon"><i class="fa-solid fa-robot"></i></div>
+            </div>
+            <div class="work-overlay">
+              <div class="work-status in-progress" data-i18n="status_progress">In Progress</div>
+              <div class="work-category">AI & Healthcare · Academic Project</div>
+              <h3 data-i18n="proj3_title">Artificial Intelligence Solution</h3>
+              <p data-i18n="proj3_desc">Development of an AI-based healthcare solution connecting AI and healthcare technologies.</p>
+              <ul class="service-tags">
+                <li>Python</li><li>AI</li><li>Machine Learning</li><li>Healthcare</li>
+              </ul>
+            </div>
+          </div>
+        </article>
+        <article class="work-card reveal" data-tilt>
+          <div class="work-image work-image-4">
+            <img class="work-photo work-photo-contain" src="assets/web-development.png" alt="Responsive web development project" />
+            <div class="work-image-bg">
+              <div class="work-shape work-shape-7"></div>
+              <div class="work-shape work-shape-8"></div>
+              <div class="project-icon"><i class="fa-solid fa-code"></i></div>
+            </div>
+            <div class="work-overlay">
+              <div class="work-status in-progress" data-i18n="status_progress">In Progress</div>
+              <div class="work-category">HTML · CSS · JavaScript · Web Project</div>
+              <h3 data-i18n="proj4_title">Responsive Web Development</h3>
+              <p data-i18n="proj4_desc">Modern and responsive web interface with interactive client-side features and a clean structure.</p>
+              <ul class="service-tags">
+                <li>HTML5</li><li>CSS3</li><li>JavaScript</li><li>Responsive Design</li>
+              </ul>
+            </div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- EDUCATION + CERTIFICATIONS -->
+  <section class="formation section" id="formation">
+    <div class="container">
+      <div class="section-head reveal">
+        <div class="section-tag" data-i18n="edu_tag">Education</div>
+        <h2 class="section-title">
+          <span data-i18n="edu_title_1">Academic background</span>
+          <span class="grad-text" data-i18n="edu_title_2">& certifications</span>
+        </h2>
+        <p class="section-sub" data-i18n="edu_sub">A solid academic background and recognized certifications in digital technology and artificial intelligence.</p>
+      </div>
+
+      <h3 class="sub-section-title reveal" data-i18n="edu_academic">Academic Background</h3>
+      <div class="formation-grid">
+        <div class="formation-card reveal" data-tilt>
+          <div class="formation-badge in-progress" data-i18n="status_progress">In Progress</div>
+          <h4 data-i18n="edu1_title">Digital Engineering & AI in Healthcare</h4>
+          <div class="formation-place"><i class="fa-solid fa-school"></i> Suptech Mohammedia</div>
+          <div class="formation-year">2024 — <span data-i18n="present">Present</span> · <span data-i18n="edu1_year">4th year</span></div>
+          <ul class="formation-tags">
+            <li data-i18n="edu1_tag1">AI applied to Healthcare</li>
+            <li data-i18n="edu1_tag2">Academic projects in AI & Health Technologies</li>
           </ul>
-          <a href="#" class="project-writeup" data-project="medinote"><i class="fa-solid fa-file-lines"></i> <span data-i18n="project_writeup">Project Writeup</span></a>
-        </div>
-      </article>
-      <article class="project-card">
-        <div class="project-preview medipro">
-          <img class="medipro-project-logo" src="image/medipro-logo.png" alt="MEDIPRO Équipement Médical SARL">
-        </div>
-        <div class="project-card-body">
-          <span class="project-status completed-status" data-i18n="medipro_status">Completed</span>
-          <h3 data-i18n="project1_title">MEDIPRO Public Procurement File</h3>
-          <a class="project-link" href="#">MEDIPRO · Academic Project</a>
-          <div class="project-label" data-i18n="tech_stack">TECH STACK</div>
-          <div class="project-tags">
-            <span class="project-tag" data-i18n="p1_tag1">Documentation</span>
-            <span class="project-tag" data-i18n="p1_tag2">Structuring</span>
-            <span class="project-tag" data-i18n="p1_tag3">Analysis</span>
-            <span class="project-tag" data-i18n="p1_tag4">Digital Workflow</span>
+          <div class="formation-activities">
+            <div class="act-item"><i class="fa-solid fa-bullhorn"></i> <span data-i18n="edu1_act1">Communications Officer, Apex Digital – UIB</span></div>
+            <div class="act-item"><i class="fa-solid fa-folder-open"></i> <span data-i18n="edu1_act2">MEDIPRO Public Procurement File</span></div>
+            <div class="act-item"><i class="fa-solid fa-microchip"></i> <span data-i18n="edu1_act3">AI-based solution development</span></div>
           </div>
-          <div class="project-label" data-i18n="key_results">KEY RESULTS</div>
-          <ul class="project-results">
-            <li data-i18n="p1_result1">Preparation and structuring of the procurement file</li>
-            <li data-i18n="p1_result2">Clear organization of project documentation</li>
-            <li data-i18n="p1_result3">Structured information for easier review</li>
-            <li data-i18n="p1_result4">Academic project focused on digital organization</li>
-          </ul>
-          <a href="#" class="project-writeup" data-project="medipro"><i class="fa-solid fa-file-lines"></i> <span data-i18n="project_writeup">Project Writeup</span></a>
         </div>
-      </article>
-
-      <article class="project-card">
-        <div class="project-preview healthcare">
-          <div class="project-window">
-            <div class="window-bar"><span></span><span></span><span></span></div>
-            <div class="window-line accent"></div>
-            <div class="window-line short"></div>
-            <div class="window-line"></div>
-            <div class="window-line short"></div>
-          </div>
-          <div class="project-preview-icon"><i class="fa-solid fa-robot"></i></div>
+        <div class="formation-card reveal" data-tilt>
+          <div class="formation-badge done" data-i18n="status_obtained">Obtained</div>
+          <h4 data-i18n="edu2_title">Diploma in Digital Infrastructure</h4>
+          <div class="formation-place"><i class="fa-solid fa-school"></i> ISTA Mohammedia</div>
+          <div class="formation-year">2022 — 2024</div>
         </div>
-        <div class="project-card-body">
-          <span class="project-status" data-i18n="ai_status">In Progress</span>
-          <h3 data-i18n="project2_title">Artificial Intelligence Solution</h3>
-          <a class="project-link" href="#">AI &amp; Healthcare · Academic Project</a>
-          <div class="project-label" data-i18n="tech_stack">TECH STACK</div>
-          <div class="project-tags">
-            <span class="project-tag">Python</span>
-            <span class="project-tag">AI</span>
-            <span class="project-tag">Machine Learning</span>
-            <span class="project-tag">Healthcare</span>
-          </div>
-          <div class="project-label" data-i18n="key_results">KEY RESULTS</div>
-          <ul class="project-results">
-            <li data-i18n="p2_result1">Development of an AI-based healthcare solution</li>
-            <li data-i18n="p2_result2">Application of artificial intelligence to a health context</li>
-            <li data-i18n="p2_result3">Focus on practical digital healthcare use cases</li>
-            <li data-i18n="p2_result4">Academic work connecting AI and healthcare technologies</li>
-          </ul>
-          <a href="#" class="project-writeup" data-project="healthcare"><i class="fa-solid fa-file-lines"></i> <span data-i18n="project_writeup">Project Writeup</span></a>
+        <div class="formation-card reveal" data-tilt>
+          <div class="formation-badge done" data-i18n="status_obtained">Obtained</div>
+          <h4 data-i18n="edu3_title">Baccalaureate in Physical Sciences</h4>
+          <div class="formation-place"><i class="fa-solid fa-school"></i> <span data-i18n="edu3_school">High School</span></div>
+          <div class="formation-year">2021 — 2022</div>
         </div>
-      </article>
-
-      <article class="project-card">
-        <div class="project-preview web">
-          <div class="project-window">
-            <div class="window-bar"><span></span><span></span><span></span></div>
-            <div class="window-line accent"></div>
-            <div class="window-line"></div>
-            <div class="window-line short"></div>
-            <div class="window-line"></div>
-          </div>
-          <div class="project-preview-icon"><i class="fa-solid fa-code"></i></div>
-        </div>
-        <div class="project-card-body">
-          <span class="project-status" data-i18n="web_status">In Progress</span>
-          <h3 data-i18n="project3_title">Responsive Web Development</h3>
-          <a class="project-link" href="#">HTML · CSS · JavaScript · Web Project</a>
-          <div class="project-label" data-i18n="tech_stack">TECH STACK</div>
-          <div class="project-tags">
-            <span class="project-tag">HTML5</span>
-            <span class="project-tag">CSS3</span>
-            <span class="project-tag">JavaScript</span>
-            <span class="project-tag">Responsive Design</span>
-          </div>
-          <div class="project-label" data-i18n="key_results">KEY RESULTS</div>
-          <ul class="project-results">
-            <li data-i18n="p3_result1">Modern and responsive web interface</li>
-            <li data-i18n="p3_result2">Interactive client-side features</li>
-            <li data-i18n="p3_result3">Flexible layout for desktop and mobile</li>
-            <li data-i18n="p3_result4">Clean structure focused on user experience</li>
-          </ul>
-          <a href="#" class="project-writeup" data-project="web"><i class="fa-solid fa-file-lines"></i> <span data-i18n="project_writeup">Project Writeup</span></a>
-        </div>
-      </article>
-    </div>
-  </section>
-
-  <!-- ============ PAGE : FORMATION & CERTIFICATIONS ============ -->
-  <section id="formation" class="page">
-    <div class="formation-heading">
-      <h1 data-i18n="formation_title">Education &amp; Certifications</h1>
-      <div class="underline"></div>
-      <p class="formation-subtitle" data-i18n="formation_subtitle">
-        A solid academic background and recognized certifications in digital
-        technology and artificial intelligence.
-      </p>
-    </div>
-
-    <h2 class="section-title" data-i18n="academic_title">Academic Background</h2>
-    <div class="academic-list">
-      <div class="academic-card">
-        <div class="academic-top">
-          <h3 data-i18n="degree1_title">Digital Engineering &amp; Artificial Intelligence in Healthcare</h3>
-          <a href="#" class="academic-details-btn"><i class="fa-solid fa-graduation-cap"></i> <span data-i18n="details">Details</span></a>
-        </div>
-        <p class="academic-meta">Suptech Mohammedia · 2024 — <span data-i18n="present">Present</span></p>
-        <p class="academic-place" data-i18n="year4">4<sup>th</sup> year</p>
-
-        <p class="academic-label" data-i18n="distinctions">Distinctions</p>
-        <div class="academic-distinctions">
-          <span class="distinction-tag" data-i18n="distinction1">AI project applied to Healthcare</span>
-          <span class="distinction-tag" data-i18n="distinction2">Participation in academic projects on AI & Health Technologies</span>
-        </div>
-
-        <p class="academic-label" data-i18n="activities">Activities &amp; Leadership</p>
-        <ul class="academic-activities">
-          <li data-i18n="activity1">Communications Officer, Apex Digital – UIB</li>
-          <li data-i18n="activity2">Project — MEDIPRO Public Procurement File</li>
-          <li data-i18n="activity3">Project — Development of an Artificial Intelligence-based solution</li>
-        </ul>
       </div>
 
-      <div class="academic-card">
-        <div class="academic-top">
-          <h3 data-i18n="degree2_title">Diploma in Digital Infrastructure</h3>
-          <span class="academic-badge" data-i18n="obtained">OBTAINED</span>
-        </div>
-        <p class="academic-meta">ISTA Mohammedia · 2022 — 2024</p>
-      </div>
-
-      <div class="academic-card">
-        <div class="academic-top">
-          <h3 data-i18n="degree3_title">Baccalaureate in Physical Sciences</h3>
-          <span class="academic-badge" data-i18n="obtained">OBTAINED</span>
-        </div>
-        <p class="academic-meta">2021 — 2022</p>
-      </div>
-    </div>
-
-    <h2 class="section-title" data-i18n="certs_title">Professional Certifications</h2>
-    <div class="cert-grid">
-      <div class="cert-card">
-        <div class="cert-icon cert-icon-ai cert-logo">
-          <img src="image/futurelearn-600x338.png" alt="FutureLearn">
-        </div>
-        <h3>Digital Skills: Artificial Intelligence</h3>
-        <p class="cert-issuer">FutureLearn</p>
-        <p class="cert-dates" data-i18n="cert1_dates">Jan. 2026 · Expires Jan. 2028</p>
-        <p class="cert-desc" data-i18n="cert1_desc">Introduction to the fundamentals of artificial intelligence and its real-world applications.</p>
-        <a href="https://www.futurelearn.com/certificates/ofgw31e" class="cert-view-btn" data-i18n="cert_view">View Certificate</a>
-      </div>
-
-      <div class="cert-card">
-        <div class="cert-icon cert-icon-cisco cert-logo">
-          <img src="image/cisco-square-blue-logo-icon-png-735811696612218gzoiadfplh.png" alt="Cisco">
-        </div>
-        <h3>Modern AI</h3>
-        <p class="cert-issuer">Cisco</p>
-        <p class="cert-dates" data-i18n="cert2_dates">Apr. 2026 · Expires Apr. 2028</p>
-        <p class="cert-desc" data-i18n="cert2_desc">Overview of modern AI techniques and their applications in business.</p>
-        <a href="https://www.credly.com/badges/ba73a541-f85c-4072-88e8-1dc21e5f11e3/linked_in_profile" class="cert-view-btn" data-i18n="cert_view">View Certificate</a>
-      </div>
-
-      <div class="cert-card">
-        <div class="cert-icon cert-icon-google cert-logo">
-          <img src="image/Google__G__logo.svg.png" alt="Google">
-        </div>
-        <h3>Google Analytics Certification</h3>
-        <p class="cert-issuer">Google Digital Academy</p>
-        <p class="cert-dates">Jan. 2026 · <span data-i18n="cert3_expires">Expires Jan. 2027</span> · ID 172239536</p>
-        <p class="cert-desc" data-i18n="cert3_desc">Mastery of web analytics tools and digital performance tracking.</p>
-        <a href="https://skillshop.credential.net/0f797d5c-47bf-4755-afbd-2df945aa3dc5" class="cert-view-btn" data-i18n="cert_view">View Certificate</a>
+      <h3 class="sub-section-title reveal" data-i18n="cert_title">Professional Certifications</h3>
+      <div class="cert-grid">
+        <a class="cert-card reveal" data-tilt href="https://www.futurelearn.com/certificates/ofgw31e" target="_blank" rel="noopener">
+          <div class="cert-icon cert-icon-futurelearn"><img src="assets/futurelearn.png" alt="FutureLearn" /></div>
+          <div class="cert-body">
+            <div class="cert-issuer">FutureLearn</div>
+            <h4>Digital Skills: Artificial Intelligence</h4>
+            <div class="cert-date">Jan 2026 — Jan 2028</div>
+            <p data-i18n="cert1_desc">Introduction to the fundamentals of artificial intelligence and its real-world applications.</p>
+          </div>
+          <i class="fa-solid fa-arrow-up-right-from-square cert-arrow"></i>
+        </a>
+        <a class="cert-card reveal" data-tilt href="https://www.credly.com/badges/ba73a541-f85c-4072-88e8-1dc21e5f11e3/linked_in_profile" target="_blank" rel="noopener">
+          <div class="cert-icon cert-icon-cisco"><img src="assets/cisco.png" alt="Cisco" /></div>
+          <div class="cert-body">
+            <div class="cert-issuer">Cisco</div>
+            <h4>Modern AI</h4>
+            <div class="cert-date">Apr 2026 — Apr 2028</div>
+            <p data-i18n="cert2_desc">Overview of modern AI techniques and their applications in business.</p>
+          </div>
+          <i class="fa-solid fa-arrow-up-right-from-square cert-arrow"></i>
+        </a>
+        <a class="cert-card reveal" data-tilt href="https://skillshop.credential.net/0f797d5c-47bf-4755-afbd-2df945aa3dc5" target="_blank" rel="noopener">
+          <div class="cert-icon cert-icon-google"><img src="assets/google.png" alt="Google" /></div>
+          <div class="cert-body">
+            <div class="cert-issuer">Google Digital Academy</div>
+            <h4>Google Analytics Certification</h4>
+            <div class="cert-date">Jan 2026 — Jan 2027 · ID 172239536</div>
+            <p data-i18n="cert3_desc">Mastery of web analytics tools and digital performance tracking.</p>
+          </div>
+          <i class="fa-solid fa-arrow-up-right-from-square cert-arrow"></i>
+        </a>
       </div>
     </div>
   </section>
 
-  <!-- ============ FOOTER ============ -->
+  <!-- CONTACT / FOOTER -->
   <footer class="site-footer" id="contact">
-    <div class="cta-block">
-      <h2 data-i18n="contact_title">Ready to Collaborate?</h2>
-      <p data-i18n="contact_desc">Let's talk about how I can contribute to your digital, AI, and web development projects.</p>
-      <div class="cta-buttons">
-        <a href="#" class="btn-filled cv-download-trigger"><i class="fa-solid fa-download"></i> <span data-i18n="btn_cv">Download CV</span></a>
-        <a href="mailto:haitam.tedbir@gmail.com" class="btn-outline"><i class="fa-solid fa-envelope"></i> <span data-i18n="btn_contact">Contact Me</span></a>
-      </div>
-    </div>
-
-    <div class="footer-grid">
-      <div class="footer-col footer-brand">
-        <h3>Haitam <span>Tedbir</span></h3>
-        <p data-i18n="footer_brand_text">Student in Digital Engineering &amp; AI in Healthcare, passionate about tech, AI, and web development.</p>
-        <div class="footer-socials">
-          <a href="https://www.linkedin.com/in/haitamtedbir/"><i class="fa-brands fa-linkedin-in"></i></a>
-          <a href="https://github.com/haitamtedbir-code"><i class="fa-brands fa-github"></i></a>
-          <a href="https://www.instagram.com/haithemht_/"><i class="fa-brands fa-instagram"></i></a>
+    <div class="container">
+      <div class="footer-cta reveal">
+        <h2 class="contact-title">
+          <span data-i18n="footer_cta_1">Ready to</span>
+          <span class="grad-text" data-i18n="footer_cta_2">Collaborate?</span>
+        </h2>
+        <p class="contact-desc" data-i18n="footer_cta_desc">Let's talk about how I can contribute to your digital, AI, and web development projects.</p>
+        <div class="contact-actions">
+          <a href="mailto:haitam.tedbir@gmail.com" class="contact-mail">
+            haitam.tedbir@gmail.com
+            <span class="mail-arrow">↗</span>
+          </a>
+          <div class="socials">
+            <a href="assets/haitam-tedbir-cv-en.pdf" class="cv-download" download><i class="fa-solid fa-file-arrow-down"></i> <span data-i18n="hero_cta_cv">Download CV</span></a>
+            <a href="https://www.linkedin.com/in/haitamtedbir/" target="_blank" rel="noopener"><i class="fa-brands fa-linkedin-in"></i> LinkedIn</a>
+            <a href="https://github.com/haitamtedbir-code" target="_blank" rel="noopener"><i class="fa-brands fa-github"></i> GitHub</a>
+            <a href="https://www.instagram.com/haithemht_/" target="_blank" rel="noopener"><i class="fa-brands fa-instagram"></i> Instagram</a>
+            <a href="mailto:haitam.tedbir@gmail.com"><i class="fa-solid fa-envelope"></i> Email</a>
+          </div>
         </div>
       </div>
-
-      <div class="footer-col">
-        <h4 data-i18n="quick_links">Quick Links</h4>
-        <a href="#home" data-i18n="nav_home">Home</a>
-        <a href="#about" data-i18n="nav_about">About</a>
-        <a href="#experience" data-i18n="nav_experience">Experience</a>
-        <a href="#formation" data-i18n="nav_formation">Education</a>
-    <a href="#projects" data-i18n="nav_projects">Projects</a>
+      <div class="footer-grid">
+        <div class="footer-col">
+          <div class="footer-logo">Haitam <span>Tedbir</span></div>
+          <p class="footer-bio" data-i18n="footer_bio">Student in Digital Engineering & AI in Healthcare, passionate about tech, AI, and web development.</p>
+          <div class="footer-socials">
+            <a href="https://www.linkedin.com/in/haitamtedbir/" target="_blank" rel="noopener"><i class="fa-brands fa-linkedin-in"></i></a>
+            <a href="https://github.com/haitamtedbir-code" target="_blank" rel="noopener"><i class="fa-brands fa-github"></i></a>
+            <a href="https://www.instagram.com/haithemht_/" target="_blank" rel="noopener"><i class="fa-brands fa-instagram"></i></a>
+          </div>
+        </div>
+        <div class="footer-col">
+          <h5 data-i18n="footer_links">Quick Links</h5>
+          <ul>
+            <li><a href="#home" data-i18n="nav_home">Home</a></li>
+            <li><a href="#about" data-i18n="nav_about">About</a></li>
+            <li><a href="#experience" data-i18n="nav_experience">Experience</a></li>
+            <li><a href="#formation" data-i18n="nav_formation">Education</a></li>
+            <li><a href="#projects" data-i18n="nav_projects">Projects</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h5 data-i18n="footer_expertise">Expertise</h5>
+          <ul>
+            <li><a href="#about">HTML & CSS</a></li>
+            <li><a href="#about">JavaScript</a></li>
+            <li><a href="#about">Python</a></li>
+            <li><a href="#about" data-i18n="exp_ml_title">Machine Learning</a></li>
+            <li><a href="#about" data-i18n="exp_sec_title">Network Security</a></li>
+          </ul>
+        </div>
       </div>
-
-      <div class="footer-col">
-        <h4 data-i18n="expertise_title">Expertise</h4>
-        <a href="#about">HTML &amp; CSS</a>
-        <a href="#about">JavaScript</a>
-        <a href="#about">Python</a>
-        <a href="#about">Machine Learning</a>
-        <a href="#about" data-i18n="skill_netsec_title">Network Security</a>
+      <div class="footer-bottom">
+        <span>© 2026 Haitam Tedbir. <span data-i18n="rights">All rights reserved.</span></span>
       </div>
-
-      <div class="footer-col">
-        <h4 data-i18n="nav_contact">Contact</h4>
-        <a href="mailto:haitam.tedbir@gmail.com"><i class="fa-solid fa-envelope"></i> <span data-i18n="btn_contact">Contact Me</span></a>
-        <a href="https://www.linkedin.com/in/haitamtedbir/"><i class="fa-brands fa-linkedin-in"></i> LinkedIn</a>
-        <a href="https://github.com/haitamtedbir-code"><i class="fa-brands fa-github"></i> GitHub</a>
-      </div>
-    </div>
-
-    <div class="footer-bottom">
-      <p>© 2026 Haitam Tedbir. <span data-i18n="rights_reserved">All rights reserved.</span></p>
     </div>
   </footer>
 
-  <!-- ============ NAVBAR ============ -->
-  <nav class="navbar" aria-label="Main navigation">
-  <a href="#home" class="nav-link active" data-page="home">
-    <i class="fa-solid fa-house"></i>
-    <span class="nav-label" data-i18n="nav_home">Home</span>
-  </a>
-  <a href="#about" class="nav-link" data-page="about">
-    <i class="fa-solid fa-user"></i>
-    <span class="nav-label" data-i18n="nav_about">About</span>
-  </a>
-  <a href="#experience" class="nav-link" data-page="experience">
-    <i class="fa-solid fa-briefcase"></i>
-    <span class="nav-label" data-i18n="nav_experience">Experience</span>
-  </a>
-  <a href="#projects" class="nav-link" data-page="projects">
-    <i class="fa-solid fa-folder-open"></i>
-    <span class="nav-label" data-i18n="nav_projects">Projects</span>
-  </a>
-  <a href="#formation" class="nav-link" data-page="formation">
-    <i class="fa-solid fa-graduation-cap"></i>
-    <span class="nav-label" data-i18n="nav_formation">Education</span>
-  </a>
-  <a href="#contact" class="nav-link" data-page="contact">
-    <i class="fa-solid fa-envelope"></i>
-    <span class="nav-label" data-i18n="nav_contact">Contact</span>
-  </a>
-</nav>
-
-  <!-- ============ CV VERIFICATION MODAL ============ -->
-  <!-- ============ PROJECT WRITEUP MODAL (ALL PROJECTS) ============ -->
-  <div id="projectModalOverlay" class="project-modal-overlay" aria-hidden="true">
-    <div class="project-modal" role="dialog" aria-modal="true" aria-labelledby="projectModalTitle">
-      <button id="projectModalClose" class="project-modal-close" aria-label="Close">&times;</button>
-      <h2 id="projectModalTitle"></h2>
-      <div id="projectModalVisual"></div>
-      <p id="projectModalDesc" class="project-modal-desc"></p>
-      <div class="project-modal-grid">
-        <div class="project-modal-section">
-          <h3 id="projectModalStackTitle"></h3>
-          <div id="projectModalTags" class="project-modal-tags"></div>
-        </div>
-        <div class="project-modal-section">
-          <h3 id="projectModalResultsTitle"></h3>
-          <ul id="projectModalResults" class="project-modal-results"></ul>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <div id="cvModalOverlay" class="cv-modal-overlay">
-    <div class="cv-modal">
-      <button id="cvModalClose" class="cv-modal-close">&times;</button>
-
-      <!-- Étape 1 : email -->
-      <div id="cvStepEmail" class="cv-step">
-        <h3 data-i18n="cv_modal_title1">Email Verification</h3>
-        <p data-i18n="cv_modal_desc1">Enter your email, a verification code will be sent to you.</p>
-        <input type="email" id="cvEmailInput" placeholder="votre@email.com" required>
-        <button id="cvSendCodeBtn" class="cv-btn" data-i18n="cv_send_code">Send Code</button>
-        <p id="cvEmailError" class="cv-error"></p>
-      </div>
-
-      <!-- Étape 2 : code -->
-      <div id="cvStepCode" class="cv-step" style="display:none;">
-        <h3 data-i18n="cv_modal_title2">Enter the Code</h3>
-        <p><span data-i18n="cv_modal_desc2">A 6-digit code was sent to</span> <span id="cvEmailDisplay"></span>.</p>
-        <input type="text" id="cvCodeInput" maxlength="6" placeholder="------" required>
-        <button id="cvVerifyBtn" class="cv-btn" data-i18n="cv_verify_btn">Verify & Download</button>
-        <p id="cvCodeError" class="cv-error"></p>
-        <button id="cvResendBtn" class="cv-link-btn" data-i18n="cv_resend">Resend Code</button>
-      </div>
-
-      <!-- Étape 3 : succès -->
-      <div id="cvStepSuccess" class="cv-step" style="display:none;">
-        <h3 data-i18n="cv_success_title">✓ Verified</h3>
-        <p data-i18n="cv_success_desc">Your download is starting...</p>
-      </div>
-    </div>
-  </div>
-
-  <script>
-
-    // Dark / Light mode
-    const themeToggle = document.getElementById('themeToggle');
-    const themeIcon = document.getElementById('themeIcon');
-    const themeLabel = document.getElementById('themeLabel');
-
-    function applyTheme(theme) {
-      const isDark = theme === 'dark';
-
-      // Apply theme to both body and html so the vertical scrollbar switches too.
-      document.body.classList.toggle('dark-mode', isDark);
-      document.documentElement.classList.toggle('dark-mode', isDark);
-
-      themeIcon.className = isDark ? 'fa-solid fa-moon' : 'fa-solid fa-lightbulb';
-      themeLabel.textContent = isDark ? 'Dark' : 'Light';
-      themeToggle.setAttribute(
-        'aria-label',
-        isDark ? 'Switch to light mode' : 'Switch to dark mode'
-      );
-      themeToggle.setAttribute(
-        'title',
-        isDark ? 'Switch to light mode' : 'Switch to dark mode'
-      );
-    }
-
-    const savedTheme = localStorage.getItem('portfolio-theme') || 'light';
-    applyTheme(savedTheme);
-
-    themeToggle.addEventListener('click', () => {
-      const nextTheme = document.body.classList.contains('dark-mode') ? 'light' : 'dark';
-      localStorage.setItem('portfolio-theme', nextTheme);
-      applyTheme(nextTheme);
-    });
-
-    // Preloader
-    window.addEventListener('load', () => {
-      const preloader = document.getElementById('preloader');
-      setTimeout(() => preloader.classList.add('hidden'), 400);
-    });
-
-    const navLinks = document.querySelectorAll('.nav-link[data-page]');
-    const sections = document.querySelectorAll('.page, footer.site-footer');
-
-    navLinks.forEach(link => {
-      link.addEventListener('click', (e) => {
-        e.preventDefault();
-        const target = document.getElementById(link.dataset.page);
-        if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
-      });
-    });
-
-    const observer = new IntersectionObserver((entries) => {
-      entries.forEach(entry => {
-        if (entry.isIntersecting) {
-          navLinks.forEach(l => l.classList.toggle('active', l.dataset.page === entry.target.id));
-        }
-      });
-    }, { rootMargin: '-45% 0px -45% 0px', threshold: 0 });
-
-    sections.forEach(section => observer.observe(section));
-  </script>
-
-  <script>
-
-    // Language switcher
-    function switchLanguage(lang) {
-      const dictionary = translations[lang];
-      if (!dictionary) return;
-
-      document.querySelectorAll('[data-i18n]').forEach(element => {
-        const key = element.getAttribute('data-i18n');
-        if (Object.prototype.hasOwnProperty.call(dictionary, key)) {
-          element.innerHTML = dictionary[key];
-        }
-      });
-
-      document.getElementById('btn-fr').classList.toggle('active', lang === 'fr');
-      document.getElementById('btn-en').classList.toggle('active', lang === 'en');
-      document.documentElement.lang = lang;
-      localStorage.setItem('portfolio-language', lang);
-    }
-
-    // Translations dictionary
-    const translations = {
-      fr: {
-        hero_subtitle: "Génie Digital & Intelligence Artificielle en Santé",
-        hero_desc: "Je suis Haitam Tedbir, étudiant en ingénierie du Digital et de l'Intelligence Artificielle en Santé. Passionné par la technologie, l'IA, les réseaux, DevOps et les solutions numériques. Je développe continuellement mes compétences techniques et professionnelles à travers mes projets académiques, stages et expériences pratiques.",
-        btn_cv: "Télécharger le CV",
-        btn_contact: "Me Contacter",
-        nav_home: "Accueil",
-        nav_about: "À propos",
-        nav_experience: "Expérience",
-        nav_formation: "Formation",
-        nav_projects: "Projets",
-        nav_contact: "Contact",
-
-        about_title_1: "À ",
-        about_title_2: "Propos",
-        about_title: "À PROPOS",
-        about_summary_title: "Résumé Professionnel",
-        about_summary_text: "Étudiant motivé en Génie Digital & Intelligence Artificielle en Santé, je m'intéresse fortement à la technologie, au développement logiciel, au DevOps, à la virtualisation et à la cybersécurité. Mon parcours académique m'a permis de développer un esprit analytique et une réelle capacité à résoudre des problèmes complexes, tandis que mon expérience professionnelle chez Decathlon a renforcé mon leadership, mon esprit d'équipe, ma communication et mon sens du service. J'aime apprendre de nouvelles technologies, construire des projets concrets et faire évoluer continuellement mes compétences techniques.",
-        about_why_title: "Pourquoi Travailler Avec Moi",
-        about_why_text: "Je possède une approche analytique et structurée, nourrie par une passion réelle pour la compréhension des systèmes complexes. J'aime creuser au-delà de la surface, relier les données, anticiper les failles. Travailler avec moi, c'est collaborer avec quelqu'un de rigoureux, curieux, et investi dans chaque projet avec une vraie exigence intellectuelle.",
-        expertise_title: "Domaines d'Expertise",
-        skill_html: "Structuration sémantique de pages web modernes et accessibles",
-        skill_css: "Mise en forme, responsive design et animations d'interfaces",
-        skill_js: "Développement d'interactions dynamiques côté client",
-        skill_python: "Scripts, automatisation et projets en intelligence artificielle",
-        skill_ml_title: "Machine Learning",
-        skill_ml: "Conception de modèles prédictifs et traitement de données",
-        skill_netsec_title: "Sécurité Réseau",
-        skill_netsec: "Durcissement et surveillance de l'infrastructure",
-
-        exp_title: "Expérience Professionnelle",
-        exp_subtitle: "Un parcours diversifié entre développement web, gestion d'équipe et support technique.",
-        job_internship: "Stage",
-        job_freelance: "Freelance",
-        present: "Présent",
-        remote: "À distance",
-        key_achievements: "Réalisations Clés",
-        job2_title: "Store Pillar (Co-Manager)",
-        job1_l1: "Développement de pages web responsive avec HTML5, CSS3 et JavaScript",
-        job1_l2: "Conception et implémentation d'interfaces utilisateur modernes et responsives",
-        job1_l3: "Ajout de fonctionnalités interactives et d'éléments dynamiques en JavaScript",
-        job1_l4: "Amélioration de la structure, du style et de l'expérience utilisateur du site",
-        job1_l5: "Collaboration sur des projets de développement web selon les bonnes pratiques front-end",
-        job2_l1: "Gestion d'une équipe (magasin / rayon)",
-        job2_l2: "Garantie de la sécurité des clients et du personnel",
-        job2_l3: "Suivi et analyse des performances du rayon (chiffre d'affaires, marge, rentabilité), suivi des KPIs et mise en place de plans d'action",
-        job2_l4: "Encadrement et formation des nouveaux membres de l'équipe (stagiaires / CDD), suivi de l'intégration et du développement des compétences",
-        job2_l5: "Planification et animation des temps forts commerciaux (soldes, campagnes saisonnières...)",
-        job3_title: "Video Editor & Content Manager",
-        job3_l1: "Utilisation de logiciels professionnels (Adobe Premiere Pro, After Effects) pour monter et enrichir le contenu",
-        job3_l2: "Ajout d'effets visuels, transitions, sous-titres et animations pour rendre les vidéos plus engageantes",
-        job3_l3: "Collaboration avec des équipes créatives (designers, réalisateurs, marketeurs) pour produire du contenu de qualité",
-        job3_l4: "Optimisation des vidéos selon les plateformes (YouTube, Instagram, TikTok...)",
-        job3_l5: "Gestion des délais et organisation des fichiers pour une production efficace",
-        job4_title: "Help Desk",
-        job4_l1: "Support technique aux utilisateurs : diagnostic et résolution des problèmes informatiques",
-        job4_l2: "Installation, configuration et maintenance des postes de travail, imprimantes et périphériques",
-        job4_l3: "Gestion des opérations réseau : diagnostic et résolution des problèmes de connectivité, configuration de switchs et routeurs",
-        job4_l4: "Administration Windows Server : gestion des comptes utilisateurs, partages réseau et droits d'accès",
-        job4_l5: "Mise à jour et maintenance des logiciels : installation d'applications et conformité du système",
-
-        projects_title: "Projets",
-        projects_subtitle: "Une sélection de projets académiques et numériques mettant en valeur mes compétences techniques.",
-        project1_title: "Dossier de marché public MEDIPRO",
-        project1_desc: "Projet académique consacré à la préparation et à la structuration d'un dossier de marché public.",
-        project2_title: "Solution basée sur l'intelligence artificielle",
-        project2_desc: "Développement d'une solution basée sur l'intelligence artificielle appliquée au domaine de la santé.",
-        project3_title: "Développement Web Responsive",
-        project3_desc: "Conception et développement d'interfaces web modernes et responsives avec des fonctionnalités interactives.",
-        medinote_status: "En cours",
-        medipro_status: "Terminé",
-        ai_status: "En cours",
-        web_status: "En cours",
-        medinote_title: "MediNOTE AI — Assistant de Documentation Médicale",
-        medinote_modal_title: "MediNOTE AI — Assistant de Documentation Médicale - Documentation du projet",
-        medinote_result1: "Transforme l'audio d'une consultation en notes médicales structurées",
-        medinote_result2: "Réduit le temps consacré à la documentation manuelle pour les professionnels de santé",
-        medinote_result3: "Organise les informations cliniques dans un format clair et lisible",
-        medinote_result4: "Interface simple et professionnelle pensée pour le domaine de la santé",
-        medinote_result5: "Projet centré sur l'intelligence artificielle appliquée à la santé numérique",
-        tech_stack: "STACK TECHNIQUE",
-        key_results: "RÉSULTATS CLÉS",
-        project_writeup: "Documentation du projet",
-        p1_tag1: "Documentation", p1_tag2: "Structuration", p1_tag3: "Analyse", p1_tag4: "Flux numérique",
-        p1_result1: "Préparation et structuration du dossier de marché public",
-        p1_result2: "Organisation claire de la documentation du projet",
-        p1_result3: "Informations structurées pour faciliter la revue",
-        p1_result4: "Projet académique axé sur l'organisation numérique",
-        p2_result1: "Développement d'une solution basée sur l'IA appliquée à la santé",
-        p2_result2: "Application de l'intelligence artificielle dans un contexte de santé",
-        p2_result3: "Travail orienté vers des cas d'usage numériques en santé",
-        p2_result4: "Projet académique reliant IA et technologies de santé",
-        p3_result1: "Interface web moderne et responsive",
-        p3_result2: "Fonctionnalités interactives côté client",
-        p3_result3: "Mise en page adaptée au desktop et au mobile",
-        p3_result4: "Structure claire centrée sur l'expérience utilisateur",
-
-        formation_title: "Formation & Certifications",
-        formation_subtitle: "Un parcours académique solide et des certifications reconnues dans le domaine du digital et de l'intelligence artificielle.",
-        academic_title: "Formation Académique",
-        degree1_title: "Génie Digital & Intelligence Artificielle en Santé",
-        details: "Détails",
-        year4: "4<sup>e</sup> année",
-        distinctions: "Distinctions",
-        distinction1: "Projet en Intelligence Artificielle appliquée à la Santé",
-        distinction2: "Participation à des projets académiques en IA & Technologies de Santé",
-        activities: "Activités & Leadership",
-        activity1: "Responsable de la Communication Apex Digital – UIB",
-        activity2: "Projet — Dossier de Marché Public MEDIPRO",
-        activity3: "Projet — Développement d'une solution basée sur l'Intelligence Artificielle",
-        degree2_title: "Diplôme en Infrastructure Digitale",
-        degree3_title: "Baccalauréat Sciences Physiques",
-        obtained: "OBTENU",
-        certs_title: "Certifications Professionnelles",
-        cert1_dates: "Janv. 2026 · Expire janv. 2028",
-        cert1_desc: "Introduction aux fondamentaux de l'intelligence artificielle et à ses applications concrètes.",
-        cert2_dates: "Avr. 2026 · Expire avr. 2028",
-        cert2_desc: "Panorama des techniques modernes d'IA et de leurs usages en entreprise.",
-        cert3_expires: "Expire janv. 2027",
-        cert3_desc: "Maîtrise des outils d'analyse de données web et de suivi de performance digitale.",
-
-        contact_title: "Prêt à Collaborer ?",
-        contact_desc: "Discutons de la façon dont je peux contribuer à vos projets digitaux, IA et développement web.",
-        footer_brand_text: "Étudiant en Digital & Intelligence Artificielle en Santé, passionné par la tech, l'IA et le développement web.",
-        quick_links: "Liens Rapides",
-        rights_reserved: "Tous droits réservés.",
-
-        cv_modal_title1: "Vérification par email",
-        cv_modal_desc1: "Entrez votre email, un code de vérification vous sera envoyé.",
-        cv_send_code: "Envoyer le code",
-        cv_modal_title2: "Entrez le code reçu",
-        cv_modal_desc2: "Un code à 6 chiffres a été envoyé à",
-        cv_verify_btn: "Vérifier et télécharger",
-        cv_resend: "Renvoyer le code",
-        cv_success_title: "✓ Vérifié",
-        cv_success_desc: "Le téléchargement démarre..."
-      },
-      en: {
-        nav_home: "Home",
-        nav_about: "About",
-        nav_experience: "Experience",
-        nav_formation: "Education",
-        nav_projects: "Projects",
-        nav_contact: "Contact",
-        hero_subtitle: "Digital & Artificial Intelligence in Healthcare Engineering",
-        hero_desc: "I'm Haitam Tedbir, a Digital & Artificial Intelligence in Healthcare Engineering student. I'm passionate about technology, artificial intelligence, networking, DevOps, and digital solutions. I'm continuously developing my technical and professional skills through academic projects, internships, and practical experiences.",
-        btn_cv: "Download CV",
-        btn_contact: "Contact Me",
-
-        about_title_1: "About ",
-        about_title_2: "Me",
-        about_title: "ABOUT",
-        about_summary_title: "Professional Summary",
-        about_summary_text: "Motivated student in Digital Engineering & AI in Healthcare, with a strong interest in technology, software development, DevOps, virtualization, and cybersecurity. My academic journey enabled me to build strong analytical skills and a real ability to solve complex problems, while my professional experience at Decathlon strengthened my leadership, teamwork, communication, and customer service skills. I love learning new technologies, building real projects, and continuously growing my technical skills.",
-        about_why_title: "Why Work With Me",
-        about_why_text: "I bring an analytical and structured approach, driven by a genuine passion for understanding complex systems. I enjoy going beyond the surface, connecting data, and anticipating vulnerabilities. Working with me means collaborating with someone rigorous, curious, and fully invested in every project with real intellectual standards.",
-        expertise_title: "Areas of Expertise",
-        skill_html: "Semantic structuring of modern, accessible web pages",
-        skill_css: "Styling, responsive design, and interface animations",
-        skill_js: "Development of dynamic client-side interactions",
-        skill_python: "Scripts, automation, and AI projects",
-        skill_ml_title: "Machine Learning",
-        skill_ml: "Designing predictive models and processing data",
-        skill_netsec_title: "Network Security",
-        skill_netsec: "Hardening and monitoring of infrastructure",
-
-        exp_title: "Work Experience",
-        exp_subtitle: "A diverse background spanning web development, team management, and technical support.",
-        job_internship: "Internship",
-        job_freelance: "Freelance",
-        present: "Present",
-        remote: "Remote",
-        key_achievements: "Key Achievements",
-        job2_title: "Store Pillar (Co-Manager)",
-        job1_l1: "Development of responsive web pages with HTML5, CSS3, and JavaScript",
-        job1_l2: "Design and implementation of modern, responsive user interfaces",
-        job1_l3: "Adding interactive features and dynamic elements in JavaScript",
-        job1_l4: "Improving the structure, style, and user experience of the site",
-        job1_l5: "Collaborating on web development projects following front-end best practices",
-        job2_l1: "Managing a team (store / department)",
-        job2_l2: "Ensuring the safety of customers and staff",
-        job2_l3: "Tracking and analyzing department performance (revenue, margin, profitability), KPI monitoring, and action plans",
-        job2_l4: "Coaching and training new team members (interns / fixed-term contracts), tracking onboarding and skills development",
-        job2_l5: "Planning and running key commercial events (sales, seasonal campaigns...)",
-        job3_title: "Video Editor & Content Manager",
-        job3_l1: "Using professional software (Adobe Premiere Pro, After Effects) to edit and enhance content",
-        job3_l2: "Adding visual effects, transitions, subtitles, and animations to make videos more engaging",
-        job3_l3: "Collaborating with creative teams (designers, directors, marketers) to produce quality content",
-        job3_l4: "Optimizing videos for different platforms (YouTube, Instagram, TikTok...)",
-        job3_l5: "Managing deadlines and organizing files for efficient production",
-        job4_title: "Help Desk",
-        job4_l1: "Technical support for users: diagnosing and resolving IT issues",
-        job4_l2: "Installing, configuring, and maintaining workstations, printers, and peripherals",
-        job4_l3: "Managing network operations: diagnosing and resolving connectivity issues, configuring switches and routers",
-        job4_l4: "Windows Server administration: managing user accounts, network shares, and access rights",
-        job4_l5: "Updating and maintaining software: installing applications and ensuring system compliance",
-
-        projects_title: "Projects",
-        projects_subtitle: "Selected academic and digital projects showcasing my technical skills.",
-        project1_title: "MEDIPRO Public Procurement File",
-        project1_desc: "Academic project focused on preparing and structuring a public procurement file.",
-        project2_title: "Artificial Intelligence Solution",
-        project2_desc: "Development of an artificial intelligence-based solution applied to healthcare.",
-        project3_title: "Responsive Web Development",
-        project3_desc: "Design and development of modern responsive web interfaces with interactive features.",
-        medinote_status: "In Progress",
-        medipro_status: "Completed",
-        ai_status: "In Progress",
-        web_status: "In Progress",
-        medinote_title: "MediNOTE AI — Medical Documentation Assistant",
-        medinote_modal_title: "MediNOTE AI — Medical Documentation Assistant - Project Writeup",
-        medinote_result1: "Transforms consultation audio into structured medical notes",
-        medinote_result2: "Reduces manual documentation time for healthcare professionals",
-        medinote_result3: "Organizes clinical information into a clear and readable format",
-        medinote_result4: "Designed with a simple and professional healthcare interface",
-        medinote_result5: "Project focused on AI applied to digital healthcare",
-        tech_stack: "TECH STACK",
-        key_results: "KEY RESULTS",
-        project_writeup: "Project Writeup",
-        p1_tag1: "Documentation", p1_tag2: "Structuring", p1_tag3: "Analysis", p1_tag4: "Digital Workflow",
-        p1_result1: "Preparation and structuring of the procurement file",
-        p1_result2: "Clear organization of project documentation",
-        p1_result3: "Structured information for easier review",
-        p1_result4: "Academic project focused on digital organization",
-        p2_result1: "Development of an AI-based healthcare solution",
-        p2_result2: "Application of artificial intelligence to a health context",
-        p2_result3: "Focus on practical digital healthcare use cases",
-        p2_result4: "Academic work connecting AI and healthcare technologies",
-        p3_result1: "Modern and responsive web interface",
-        p3_result2: "Interactive client-side features",
-        p3_result3: "Flexible layout for desktop and mobile",
-        p3_result4: "Clean structure focused on user experience",
-
-        formation_title: "Education & Certifications",
-        formation_subtitle: "A solid academic background and recognized certifications in digital technology and artificial intelligence.",
-        academic_title: "Academic Background",
-        degree1_title: "Digital Engineering & Artificial Intelligence in Healthcare",
-        details: "Details",
-        year4: "4<sup>th</sup> year",
-        distinctions: "Distinctions",
-        distinction1: "AI project applied to Healthcare",
-        distinction2: "Participation in academic projects on AI & Health Technologies",
-        activities: "Activities & Leadership",
-        activity1: "Communications Officer, Apex Digital – UIB",
-        activity2: "Project — MEDIPRO Public Procurement File",
-        activity3: "Project — Development of an Artificial Intelligence-based solution",
-        degree2_title: "Diploma in Digital Infrastructure",
-        degree3_title: "Baccalaureate in Physical Sciences",
-        obtained: "OBTAINED",
-        certs_title: "Professional Certifications",
-        cert_view: "View Certificate",
-        cert1_dates: "Jan. 2026 · Expires Jan. 2028",
-        cert1_desc: "Introduction to the fundamentals of artificial intelligence and its real-world applications.",
-        cert2_dates: "Apr. 2026 · Expires Apr. 2028",
-        cert2_desc: "Overview of modern AI techniques and their applications in business.",
-        cert3_expires: "Expires Jan. 2027",
-        cert3_desc: "Mastery of web analytics tools and digital performance tracking.",
-
-        contact_title: "Ready to Collaborate?",
-        contact_desc: "Let's talk about how I can contribute to your digital, AI, and web development projects.",
-        footer_brand_text: "Student in Digital Engineering & AI in Healthcare, passionate about tech, AI, and web development.",
-        quick_links: "Quick Links",
-        rights_reserved: "All rights reserved.",
-
-        cv_modal_title1: "Email Verification",
-        cv_modal_desc1: "Enter your email, a verification code will be sent to you.",
-        cv_send_code: "Send Code",
-        cv_modal_title2: "Enter the Code",
-        cv_modal_desc2: "A 6-digit code was sent to",
-        cv_verify_btn: "Verify & Download",
-        cv_resend: "Resend Code",
-        cv_success_title: "✓ Verified",
-        cv_success_desc: "Your download is starting..."
-      }
-    };
-
-    function switchLanguage(lang) {
-      localStorage.setItem("preferred_language", lang);
-
-      document.querySelectorAll(".lang-btn").forEach(btn => btn.classList.remove("active"));
-      const activeBtn = document.getElementById(`btn-${lang}`);
-      if (activeBtn) activeBtn.classList.add("active");
-
-      document.querySelectorAll("[data-i18n]").forEach(element => {
-        const key = element.getAttribute("data-i18n");
-        if (translations[lang] && translations[lang][key] !== undefined) {
-          element.innerHTML = translations[lang][key];
-        }
-      });
-
-      document.documentElement.lang = lang;
-    }
-
-    document.addEventListener("DOMContentLoaded", () => {
-      // Langue par défaut : anglais (EN), sauf si l'utilisateur a déjà choisi le français
-      const savedLang = localStorage.getItem("preferred_language") || "en";
-      switchLanguage(savedLang);
-    });
-
-    const savedLanguage = localStorage.getItem('portfolio-language') || 'en';
-    switchLanguage(savedLanguage);
-</script>
-
- 
-  <script>
-
-  const EMAILJS_PUBLIC_KEY = "MROrvTA37H5FqsSx5";
-  const EMAILJS_SERVICE_ID = "service_gzyu2c6";
-  const EMAILJS_TEMPLATE_ID = "template_0zgysge";
-
-  // CV files by language
-  const CV_FILES = {
-    en: { path: "image/Mynewcveng.pdf", name: "Mynewcveng.pdf" },
-    fr: { path: "image/Mynewcv.pdf", name: "Mynewcv.pdf" }
-  };
-
-  (function () {
-    let currentCode = null;
-    let emailjsReady = false;
-    let isSending = false;
-
-    const emailjsScript = document.createElement("script");
-    emailjsScript.src = "https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js";
-    emailjsScript.async = true;
-    emailjsScript.onload = () => {
-      try {
-        emailjs.init({ publicKey: EMAILJS_PUBLIC_KEY });
-        emailjsReady = true;
-        console.log("EmailJS is ready.");
-      } catch (error) {
-        console.error("EmailJS initialization error:", error);
-      }
-    };
-    emailjsScript.onerror = () => {
-      console.error("EmailJS library could not be loaded.");
-    };
-    document.head.appendChild(emailjsScript);
-
-    const overlay = document.getElementById("cvModalOverlay");
-    const stepEmail = document.getElementById("cvStepEmail");
-    const stepCode = document.getElementById("cvStepCode");
-    const stepSuccess = document.getElementById("cvStepSuccess");
-    const emailInput = document.getElementById("cvEmailInput");
-    const codeInput = document.getElementById("cvCodeInput");
-    const emailError = document.getElementById("cvEmailError");
-    const codeError = document.getElementById("cvCodeError");
-    const emailDisplay = document.getElementById("cvEmailDisplay");
-
-    function openModal() {
-      overlay.classList.add("active");
-      resetToStepEmail();
-    }
-
-    function closeModal() {
-      overlay.classList.remove("active");
-    }
-
-    function resetToStepEmail() {
-      stepEmail.style.display = "block";
-      stepCode.style.display = "none";
-      stepSuccess.style.display = "none";
-      emailInput.value = "";
-      codeInput.value = "";
-      emailError.textContent = "";
-      codeError.textContent = "";
-    }
-
-    function generateCode() {
-      return String(Math.floor(100000 + Math.random() * 900000));
-    }
-
-    async function sendCode() {
-      if (isSending) return;
-
-      const email = emailInput.value.trim();
-      const isFrench = document.documentElement.lang === "fr";
-
-      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
-        emailError.textContent = isFrench
-          ? "Adresse email invalide."
-          : "Invalid email address.";
-        emailInput.focus();
-        return;
-      }
-
-      emailError.textContent = "";
-      codeError.textContent = "";
-
-      if (!emailjsReady || typeof emailjs === "undefined") {
-        emailError.textContent = isFrench
-          ? "Le service email n'est pas prêt. Rechargez la page et réessayez."
-          : "The email service is not ready. Refresh the page and try again.";
-        return;
-      }
-
-      currentCode = generateCode();
-      isSending = true;
-
-      const sendButton = document.getElementById("cvSendCodeBtn");
-      const resendButton = document.getElementById("cvResendBtn");
-      const originalSendText = sendButton.textContent;
-      const originalResendText = resendButton.textContent;
-
-      sendButton.disabled = true;
-      resendButton.disabled = true;
-      sendButton.textContent = isFrench ? "Envoi..." : "Sending...";
-
-      const MY_EMAIL = "haitam.tedbir@gmail.com";
-
-      const templateParams = {
-        to_email: email,
-        bcc_email: MY_EMAIL,
-        code: currentCode,
-        verification_code: currentCode,
-        user_email: email,
-        visitor_email: email,
-        subject: "Your CV verification code",
-        message: `Your CV verification code is: ${currentCode}`
-      };
-
-      try {
-        // One request: visitor receives the email, and you receive a BCC copy.
-        const response = await emailjs.send(
-          EMAILJS_SERVICE_ID,
-          EMAILJS_TEMPLATE_ID,
-          templateParams
-        );
-
-        console.log("EmailJS sent:", response.status, response.text);
-
-      emailDisplay.textContent = email;
-        stepEmail.style.display = "none";
-        stepCode.style.display = "block";
-        codeInput.value = "";
-        codeInput.focus();
-      } catch (err) {
-        console.error("EmailJS send error:", err);
-
-        let message = isFrench
-          ? "Impossible d'envoyer le code. Vérifiez votre configuration EmailJS."
-          : "Unable to send the code. Check your EmailJS configuration.";
-
-        if (err && err.text) {
-          console.error("EmailJS details:", err.text);
-        }
-
-        emailError.textContent = message;
-        currentCode = null;
-      } finally {
-        isSending = false;
-        sendButton.disabled = false;
-        resendButton.disabled = false;
-        sendButton.textContent = originalSendText;
-        resendButton.textContent = originalResendText;
-      }
-    }
-
-    function verifyCode() {
-      const entered = codeInput.value.trim().replace(/\s/g, "");
-      const isFrench = document.documentElement.lang === "fr";
-
-      if (!currentCode) {
-        codeError.textContent = isFrench
-          ? "Demandez d'abord un nouveau code."
-          : "Please request a new code first.";
-        return;
-      }
-
-      if (!/^\d{6}$/.test(entered) || entered !== currentCode) {
-        codeError.textContent = isFrench
-          ? "Code incorrect."
-          : "Incorrect code.";
-        codeInput.focus();
-        return;
-      }
-
-      codeError.textContent = "";
-      stepCode.style.display = "none";
-      stepSuccess.style.display = "block";
-
-      const currentLang = document.documentElement.lang === "fr" ? "fr" : "en";
-      const cv = CV_FILES[currentLang];
-
-      const link = document.createElement("a");
-      link.href = cv.path;
-      link.download = cv.name;
-      link.rel = "noopener";
-      document.body.appendChild(link);
-      link.click();
-      link.remove();
-
-      currentCode = null;
-      setTimeout(closeModal, 1500);
-    }
-
-    document.getElementById("cvModalClose").addEventListener("click", closeModal);
-    document.getElementById("cvSendCodeBtn").addEventListener("click", sendCode);
-    document.getElementById("cvVerifyBtn").addEventListener("click", verifyCode);
-    document.getElementById("cvResendBtn").addEventListener("click", sendCode);
-
-    emailInput.addEventListener("keydown", (event) => {
-      if (event.key === "Enter") {
-        event.preventDefault();
-        sendCode();
-      }
-    });
-
-    codeInput.addEventListener("keydown", (event) => {
-      if (event.key === "Enter") {
-        event.preventDefault();
-        verifyCode();
-      }
-    });
-
-    overlay.addEventListener("click", (e) => {
-      if (e.target === overlay) closeModal();
-    });
-
-    // Project Writeup modal — all projects
-    (function () {
-      const overlay = document.getElementById("projectModalOverlay");
-      const closeBtn = document.getElementById("projectModalClose");
-      if (!overlay || !closeBtn) return;
-
-      const data = {
-        medinote: {
-          icon: "fa-notes-medical", image: "image/medinote-ai.png",
-          title: { fr: "MediNOTE AI — Assistant de Documentation Médicale", en: "MediNOTE AI — Medical Documentation Assistant" },
-          desc: { fr: "Solution basée sur l'intelligence artificielle qui transforme l'audio d'une consultation médicale en notes structurées.", en: "An AI-based solution that transforms medical consultation audio into structured notes." },
-          tags: ["Python","Artificial Intelligence","Speech-to-Text","NLP","Healthcare","Web App"],
-          results: { fr: ["Transforme l'audio d'une consultation en notes médicales structurées","Réduit le temps consacré à la documentation manuelle","Organise les informations cliniques dans un format clair et lisible","Interface simple et professionnelle pensée pour la santé numérique","Projet actuellement en cours de développement"], en: ["Transforms consultation audio into structured medical notes","Reduces manual documentation time","Organizes clinical information in a clear and readable format","Simple and professional healthcare interface","Project currently in development"] }
-        },
-        medipro: {
-          icon: "fa-file-contract", image: "image/medipro-logo.png",
-          title: { fr: "Dossier de marché public MEDIPRO", en: "MEDIPRO Public Procurement File" },
-          desc: { fr: "Projet académique consacré à la préparation et à la structuration d'un dossier de marché public.", en: "Academic project focused on preparing and structuring a public procurement file." },
-          tags: ["Documentation","Structuring","Analysis","Digital Workflow"],
-          results: { fr: ["Préparation et structuration du dossier de marché public","Organisation claire de la documentation du projet","Informations structurées pour faciliter la revue","Projet académique axé sur l'organisation numérique"], en: ["Preparation and structuring of the procurement file","Clear organization of project documentation","Structured information for easier review","Academic project focused on digital organization"] }
-        },
-        healthcare: {
-          icon: "fa-robot",
-          title: { fr: "Solution basée sur l'intelligence artificielle", en: "Artificial Intelligence Solution" },
-          desc: { fr: "Développement d'une solution basée sur l'intelligence artificielle appliquée au domaine de la santé.", en: "Development of an artificial intelligence-based solution applied to healthcare." },
-          tags: ["Python","AI","Machine Learning","Healthcare"],
-          results: { fr: ["Développement d'une solution basée sur l'IA appliquée à la santé","Application de l'intelligence artificielle dans un contexte de santé","Travail orienté vers des cas d'usage numériques en santé","Projet académique reliant IA et technologies de santé"], en: ["Development of an AI-based healthcare solution","Application of artificial intelligence to a health context","Focus on practical digital healthcare use cases","Academic work connecting AI and healthcare technologies"] }
-        },
-        web: {
-          icon: "fa-code",
-          title: { fr: "Développement Web Responsive", en: "Responsive Web Development" },
-          desc: { fr: "Conception et développement d'interfaces web modernes et responsives avec des fonctionnalités interactives.", en: "Design and development of modern responsive web interfaces with interactive features." },
-          tags: ["HTML5","CSS3","JavaScript","Responsive Design"],
-          results: { fr: ["Interface web moderne et responsive","Fonctionnalités interactives côté client","Mise en page adaptée au desktop et au mobile","Structure claire centrée sur l'expérience utilisateur"], en: ["Modern and responsive web interface","Interactive client-side features","Flexible layout for desktop and mobile","Clean structure focused on user experience"] }
-        }
-      };
-
-      function openProject(key) {
-        const project = data[key];
-        if (!project) return;
-        const lang = document.documentElement.lang === "fr" ? "fr" : "en";
-        document.getElementById("projectModalTitle").textContent = project.title[lang];
-        document.getElementById("projectModalDesc").textContent = project.desc[lang];
-        document.getElementById("projectModalStackTitle").textContent = lang === "fr" ? "STACK TECHNIQUE" : "TECH STACK";
-        document.getElementById("projectModalResultsTitle").textContent = lang === "fr" ? "RÉSULTATS CLÉS" : "KEY RESULTS";
-        const visual = document.getElementById("projectModalVisual");
-        if (project.image) {
-          visual.innerHTML = `<img class="project-modal-image" src="${project.image}" alt="${project.title[lang]}">`;
-        } else {
-          visual.innerHTML = `<div class="project-modal-preview"><i class="fa-solid ${project.icon}"></i></div>`;
-        }
-        document.getElementById("projectModalTags").innerHTML = project.tags.map(t => `<span class="project-modal-tag">${t}</span>`).join("");
-        document.getElementById("projectModalResults").innerHTML = project.results[lang].map(r => `<li>${r}</li>`).join("");
-        overlay.classList.add("active");
-        overlay.setAttribute("aria-hidden", "false");
-        document.body.style.overflow = "hidden";
-      }
-
-      function closeProject() {
-        overlay.classList.remove("active");
-        overlay.setAttribute("aria-hidden", "true");
-        document.body.style.overflow = "";
-      }
-
-      document.querySelectorAll(".project-writeup[data-project]").forEach(trigger => {
-        trigger.addEventListener("click", e => { e.preventDefault(); openProject(trigger.dataset.project); });
-      });
-      closeBtn.addEventListener("click", closeProject);
-      overlay.addEventListener("click", e => { if (e.target === overlay) closeProject(); });
-      document.addEventListener("keydown", e => { if (e.key === "Escape" && overlay.classList.contains("active")) closeProject(); });
-    })();
-
-    // Les 2 boutons "Télécharger le CV" (hero + footer) ouvrent le modal
-    document.querySelectorAll(".cv-download-trigger").forEach((trigger) => {
-      trigger.addEventListener("click", function (e) {
-        e.preventDefault();
-        openModal();
-      });
-    });
-  })();
-  </script>
-
+  <button class="to-top" aria-label="Back to top">↑</button>
+  <script src="script.js"></script>
 </body>
 </html>
