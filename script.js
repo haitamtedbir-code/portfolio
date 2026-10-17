@@ -22,7 +22,6 @@
     hero_subtitle: "Génie Digital & Intelligence Artificielle en Santé",
     hero_desc: "Je suis Haitam Tedbir, étudiant en Génie Digital et Intelligence Artificielle en Santé. Passionné par la technologie, l’IA, les réseaux, le DevOps et les solutions numériques, je développe continuellement mes compétences à travers des projets académiques, des stages et des expériences concrètes.",
     hero_cta_contact: "Me contacter",
-    hero_cta_cv: "Télécharger le CV",
     hero_scroll: "Défiler",
     about_tag: "À propos",
     about_title_1: "L’intelligence au service",
@@ -44,6 +43,13 @@
     exp_ml: "Conception de modèles prédictifs et traitement de données",
     exp_sec_title: "Sécurité réseau",
     exp_sec: "Durcissement et surveillance des infrastructures",
+    exp_devops: "Virtualisation, administration de serveurs et pipelines CI/CD",
+    exp_video: "Adobe Premiere Pro, After Effects, montage et sous-titrage",
+    exp_cisco: "Switches, routeurs, Windows Server et supervision réseau",
+    mesh_cat_web: "Web",
+    mesh_cat_ai: "IA & Data",
+    mesh_cat_infra: "Infra & Sécurité",
+    mesh_cat_media: "Création",
     exp_tag: "Expérience",
     exp_title_1: "Un parcours diversifié en",
     exp_title_2: "tech, leadership & création",
@@ -83,11 +89,11 @@
     status_done: "Terminé",
     proj1_desc: "Assistant de documentation médicale qui transforme l’audio d’une consultation en notes médicales structurées.",
     proj2_desc: "Préparation et structuration d’un dossier de marché public consacré à l’équipement médical.",
-    proj3_title: "Solution d’intelligence artificielle",
-    proj3_desc: "Développement d’une solution IA appliquée à la santé, reliant intelligence artificielle et technologies médicales.",
+    proj3_desc: "Flowly est une application de gestion des tâches et des projets qui t’aide à organiser tes priorités, suivre ton avancement et respecter tes échéances grâce à une interface simple et intuitive.<br>Tes idées, tes priorités, ton rythme.",
     proj4_title: "Développement web responsive",
     proj4_desc: "Interface web moderne et responsive avec fonctionnalités interactives côté client et structure claire.",
-    view_project: "Voir le projet",
+    view_docs: "Voir la documentation",
+    view_demo: "Voir la démonstration",
     edu_tag: "Formation",
     edu_title_1: "Parcours académique",
     edu_title_2: "& certifications",
@@ -134,14 +140,6 @@
       const isActive = button.dataset.lang === selectedLanguage;
       button.classList.toggle("active", isActive);
       button.setAttribute("aria-pressed", String(isActive));
-    });
-
-    document.querySelectorAll(".cv-download").forEach((link) => {
-      const isFrench = selectedLanguage === "fr";
-      link.href = isFrench
-        ? "assets/haitam-tedbir-cv-fr.pdf"
-        : "assets/haitam-tedbir-cv-en.pdf";
-      link.download = isFrench ? "Haitam-Tedbir-CV-FR.pdf" : "Haitam-Tedbir-CV-EN.pdf";
     });
 
     document.title = selectedLanguage === "fr"
@@ -351,5 +349,34 @@
     resizeCanvas();
     drawCanvas();
     window.addEventListener("resize", resizeCanvas, { passive: true });
+  }
+
+  const demoModal = document.getElementById("demoModal");
+  if (demoModal) {
+    const demoVideo = demoModal.querySelector("video");
+    let lastTrigger = null;
+    const closeDemo = () => {
+      demoVideo.pause();
+      demoVideo.removeAttribute("src");
+      demoVideo.load();
+      demoModal.hidden = true;
+      document.body.style.overflow = "";
+      if (lastTrigger) lastTrigger.focus();
+    };
+    document.querySelectorAll("[data-demo]").forEach((button) => {
+      button.addEventListener("click", () => {
+        lastTrigger = button;
+        demoVideo.poster = button.dataset.poster || "";
+        demoVideo.src = button.dataset.demo;
+        demoModal.hidden = false;
+        document.body.style.overflow = "hidden";
+        demoVideo.play().catch(() => {});
+        demoModal.querySelector(".demo-close").focus();
+      });
+    });
+    demoModal.querySelectorAll("[data-close]").forEach((el) => el.addEventListener("click", closeDemo));
+    document.addEventListener("keydown", (event) => {
+      if (event.key === "Escape" && !demoModal.hidden) closeDemo();
+    });
   }
 })();

@@ -13,7 +13,7 @@
   <!-- Loader -->
   <div class="loader" id="loader">
     <div class="loader-content">
-      <div class="loader-text"><span>H</span><span>T</span></div>
+      <div class="loader-face"><img src="assets/loader-face.jpg" alt="Haitam Tedbir" width="140" height="140" /></div>
       <div class="loader-bar"><div class="loader-bar-fill"></div></div>
       <div class="loader-status" data-i18n="loader_status">Loading</div>
     </div>
@@ -74,10 +74,6 @@
             <i class="fa-solid fa-envelope"></i>
             <span data-i18n="hero_cta_contact">Contact Me</span>
             <span class="btn-arrow">→</span>
-          </a>
-          <a href="assets/haitam-tedbir-cv-en.pdf" class="btn btn-ghost cv-download" download>
-            <i class="fa-solid fa-file-arrow-down"></i>
-            <span data-i18n="hero_cta_cv">Download CV</span>
           </a>
           <a href="https://www.linkedin.com/in/haitamtedbir/" target="_blank" rel="noopener" class="btn btn-ghost">
             <i class="fa-brands fa-linkedin-in"></i>
@@ -185,60 +181,108 @@
       <!-- Areas of Expertise -->
       <div class="expertise reveal">
         <h3 class="expertise-title" data-i18n="expertise_title">Areas of Expertise</h3>
-        <div class="services-grid expertise-grid-3">
-          <div class="service-card" data-tilt>
-            <div class="service-icon"><i class="fa-brands fa-html5"></i></div>
-            <h4>HTML</h4>
-            <p data-i18n="exp_html">Semantic structuring of modern, accessible web pages</p>
-            <div class="skill-level"><span class="skill-bar" style="width:92%"></span></div>
+        <div class="mesh" id="skillsMesh">
+          <div class="mesh-legend">
+            <span class="cat-web"><i></i><em data-i18n="mesh_cat_web">Web</em></span>
+            <span class="cat-ai"><i></i><em data-i18n="mesh_cat_ai">AI &amp; Data</em></span>
+            <span class="cat-infra"><i></i><em data-i18n="mesh_cat_infra">Infra &amp; Security</em></span>
+            <span class="cat-media"><i></i><em data-i18n="mesh_cat_media">Creative</em></span>
           </div>
-          <div class="service-card" data-tilt>
-            <div class="service-icon"><i class="fa-brands fa-css3-alt"></i></div>
-            <h4>CSS</h4>
-            <p data-i18n="exp_css">Styling, responsive design, and interface animations</p>
-            <div class="skill-level"><span class="skill-bar" style="width:88%"></span></div>
+          <div class="mesh-stage">
+            <canvas aria-hidden="true"></canvas>
+            <button type="button" class="mesh-node cat-web" data-id="html" data-x="6" data-y="16" data-level="92" data-links="css js" aria-label="HTML — 92%">
+              <span class="mesh-core"><i class="fa-brands fa-html5"></i></span>
+              <span class="mesh-label">HTML</span>
+              <span class="mesh-desc" hidden data-i18n="exp_html">Semantic structuring of modern, accessible web pages</span>
+            </button>
+            <button type="button" class="mesh-node cat-web" data-id="css" data-x="13" data-y="66" data-level="88" data-links="html js video" aria-label="CSS — 88%">
+              <span class="mesh-core"><i class="fa-brands fa-css3-alt"></i></span>
+              <span class="mesh-label">CSS</span>
+              <span class="mesh-desc" hidden data-i18n="exp_css">Styling, responsive design, and interface animations</span>
+            </button>
+            <button type="button" class="mesh-node cat-web" data-id="js" data-x="27" data-y="40" data-level="85" data-links="html css python" aria-label="JavaScript — 85%">
+              <span class="mesh-core"><i class="fa-brands fa-js"></i></span>
+              <span class="mesh-label">JavaScript</span>
+              <span class="mesh-desc" hidden data-i18n="exp_js">Development of dynamic client-side interactions</span>
+            </button>
+            <button type="button" class="mesh-node cat-ai" data-id="python" data-x="44" data-y="12" data-level="90" data-links="js ml devops" aria-label="Python — 90%">
+              <span class="mesh-core"><i class="fa-brands fa-python"></i></span>
+              <span class="mesh-label">Python</span>
+              <span class="mesh-desc" hidden data-i18n="exp_python">Scripts, automation, and AI projects</span>
+            </button>
+            <button type="button" class="mesh-node cat-ai" data-id="ml" data-x="50" data-y="62" data-level="78" data-links="python security" aria-label="Machine Learning — 78%">
+              <span class="mesh-core"><i class="fa-solid fa-robot"></i></span>
+              <span class="mesh-label" data-i18n="exp_ml_title">Machine Learning</span>
+              <span class="mesh-desc" hidden data-i18n="exp_ml">Designing predictive models and processing data</span>
+            </button>
+            <button type="button" class="mesh-node cat-infra" data-id="devops" data-x="71" data-y="18" data-level="75" data-links="python security cisco" aria-label="DevOps — 75%">
+              <span class="mesh-core"><i class="fa-solid fa-server"></i></span>
+              <span class="mesh-label">DevOps</span>
+              <span class="mesh-desc" hidden data-i18n="exp_devops">Virtualization, server administration, CI/CD pipelines</span>
+            </button>
+            <button type="button" class="mesh-node cat-infra" data-id="security" data-x="93" data-y="46" data-level="82" data-links="devops cisco ml" aria-label="Network Security — 82%">
+              <span class="mesh-core"><i class="fa-solid fa-shield-halved"></i></span>
+              <span class="mesh-label" data-i18n="exp_sec_title">Network Security</span>
+              <span class="mesh-desc" hidden data-i18n="exp_sec">Hardening and monitoring of infrastructure</span>
+            </button>
+            <button type="button" class="mesh-node cat-infra" data-id="cisco" data-x="78" data-y="90" data-level="72" data-links="devops security" aria-label="Cisco / Networking — 72%">
+              <span class="mesh-core"><i class="fa-solid fa-network-wired"></i></span>
+              <span class="mesh-label">Cisco / Networking</span>
+              <span class="mesh-desc" hidden data-i18n="exp_cisco">Switches, routers, Windows Server, network monitoring</span>
+            </button>
+            <button type="button" class="mesh-node cat-media" data-id="video" data-x="29" data-y="92" data-level="80" data-links="css js" aria-label="Video / Content — 80%">
+              <span class="mesh-core"><i class="fa-solid fa-video"></i></span>
+              <span class="mesh-label">Video / Content</span>
+              <span class="mesh-desc" hidden data-i18n="exp_video">Adobe Premiere Pro, After Effects, editing, subtitles</span>
+            </button>
+            <div class="mesh-tip" role="status" aria-live="polite"><strong></strong><p></p><div class="mesh-tip-bar"><span></span></div></div>
           </div>
-          <div class="service-card" data-tilt>
-            <div class="service-icon"><i class="fa-brands fa-js"></i></div>
-            <h4>JavaScript</h4>
-            <p data-i18n="exp_js">Development of dynamic client-side interactions</p>
-            <div class="skill-level"><span class="skill-bar" style="width:85%"></span></div>
+          <div class="mesh-gauges">
+          <div class="mesh-gauge cat-web" data-id="html" data-level="92">
+            <svg viewBox="0 0 44 44" aria-hidden="true"><circle class="g-track" cx="22" cy="22" r="18"/><circle class="g-fill" cx="22" cy="22" r="18"/></svg>
+            <b>92</b>
+            <span>HTML</span>
           </div>
-          <div class="service-card" data-tilt>
-            <div class="service-icon"><i class="fa-brands fa-python"></i></div>
-            <h4>Python</h4>
-            <p data-i18n="exp_python">Scripts, automation, and AI projects</p>
-            <div class="skill-level"><span class="skill-bar" style="width:90%"></span></div>
+          <div class="mesh-gauge cat-web" data-id="css" data-level="88">
+            <svg viewBox="0 0 44 44" aria-hidden="true"><circle class="g-track" cx="22" cy="22" r="18"/><circle class="g-fill" cx="22" cy="22" r="18"/></svg>
+            <b>88</b>
+            <span>CSS</span>
           </div>
-          <div class="service-card" data-tilt>
-            <div class="service-icon"><i class="fa-solid fa-robot"></i></div>
-            <h4 data-i18n="exp_ml_title">Machine Learning</h4>
-            <p data-i18n="exp_ml">Designing predictive models and processing data</p>
-            <div class="skill-level"><span class="skill-bar" style="width:78%"></span></div>
+          <div class="mesh-gauge cat-web" data-id="js" data-level="85">
+            <svg viewBox="0 0 44 44" aria-hidden="true"><circle class="g-track" cx="22" cy="22" r="18"/><circle class="g-fill" cx="22" cy="22" r="18"/></svg>
+            <b>85</b>
+            <span>JavaScript</span>
           </div>
-          <div class="service-card" data-tilt>
-            <div class="service-icon"><i class="fa-solid fa-shield-halved"></i></div>
-            <h4 data-i18n="exp_sec_title">Network Security</h4>
-            <p data-i18n="exp_sec">Hardening and monitoring of infrastructure</p>
-            <div class="skill-level"><span class="skill-bar" style="width:82%"></span></div>
+          <div class="mesh-gauge cat-ai" data-id="python" data-level="90">
+            <svg viewBox="0 0 44 44" aria-hidden="true"><circle class="g-track" cx="22" cy="22" r="18"/><circle class="g-fill" cx="22" cy="22" r="18"/></svg>
+            <b>90</b>
+            <span>Python</span>
           </div>
-          <div class="service-card" data-tilt>
-            <div class="service-icon"><i class="fa-solid fa-server"></i></div>
-            <h4>DevOps</h4>
-            <p>Virtualization, server administration, CI/CD pipelines</p>
-            <div class="skill-level"><span class="skill-bar" style="width:75%"></span></div>
+          <div class="mesh-gauge cat-ai" data-id="ml" data-level="78">
+            <svg viewBox="0 0 44 44" aria-hidden="true"><circle class="g-track" cx="22" cy="22" r="18"/><circle class="g-fill" cx="22" cy="22" r="18"/></svg>
+            <b>78</b>
+            <span data-i18n="exp_ml_title">Machine Learning</span>
           </div>
-          <div class="service-card" data-tilt>
-            <div class="service-icon"><i class="fa-solid fa-video"></i></div>
-            <h4>Video / Content</h4>
-            <p>Adobe Premiere Pro, After Effects, editing, subtitles</p>
-            <div class="skill-level"><span class="skill-bar" style="width:80%"></span></div>
+          <div class="mesh-gauge cat-infra" data-id="devops" data-level="75">
+            <svg viewBox="0 0 44 44" aria-hidden="true"><circle class="g-track" cx="22" cy="22" r="18"/><circle class="g-fill" cx="22" cy="22" r="18"/></svg>
+            <b>75</b>
+            <span>DevOps</span>
           </div>
-          <div class="service-card" data-tilt>
-            <div class="service-icon"><i class="fa-solid fa-network-wired"></i></div>
-            <h4>Cisco / Networking</h4>
-            <p>Switches, routers, Windows Server, network monitoring</p>
-            <div class="skill-level"><span class="skill-bar" style="width:72%"></span></div>
+          <div class="mesh-gauge cat-infra" data-id="security" data-level="82">
+            <svg viewBox="0 0 44 44" aria-hidden="true"><circle class="g-track" cx="22" cy="22" r="18"/><circle class="g-fill" cx="22" cy="22" r="18"/></svg>
+            <b>82</b>
+            <span data-i18n="exp_sec_title">Network Security</span>
+          </div>
+          <div class="mesh-gauge cat-infra" data-id="cisco" data-level="72">
+            <svg viewBox="0 0 44 44" aria-hidden="true"><circle class="g-track" cx="22" cy="22" r="18"/><circle class="g-fill" cx="22" cy="22" r="18"/></svg>
+            <b>72</b>
+            <span>Cisco / Networking</span>
+          </div>
+          <div class="mesh-gauge cat-media" data-id="video" data-level="80">
+            <svg viewBox="0 0 44 44" aria-hidden="true"><circle class="g-track" cx="22" cy="22" r="18"/><circle class="g-fill" cx="22" cy="22" r="18"/></svg>
+            <b>80</b>
+            <span>Video / Content</span>
+          </div>
           </div>
         </div>
       </div>
@@ -263,7 +307,7 @@
           <div class="timeline-card" data-tilt>
             <div class="timeline-head">
               <div class="timeline-meta">
-                <span class="timeline-date">Aug 2026 — <span data-i18n="present">Present</span></span>
+                <span class="timeline-date">Aug 2026 — Sep 2026</span>
                 <span class="timeline-location"><i class="fa-solid fa-location-dot"></i> Casablanca, Morocco</span>
               </div>
               <div class="timeline-badge" data-i18n="type_internship">Internship</div>
@@ -370,14 +414,36 @@
               <div class="project-icon"><i class="fa-solid fa-notes-medical"></i></div>
             </div>
             <div class="work-overlay">
-              <div class="work-status in-progress" data-i18n="status_progress">In Progress</div>
+              <div class="work-status completed" data-i18n="status_done">Completed</div>
               <div class="work-category">AI & Healthcare · Audio to Medical Notes</div>
               <h3>MediNOTE AI</h3>
               <p data-i18n="proj1_desc">Medical Documentation Assistant — transforms consultation audio into structured medical notes.</p>
               <ul class="service-tags">
                 <li>Python</li><li>AI</li><li>Speech-to-Text</li><li>NLP</li><li>Healthcare</li><li>Web App</li>
               </ul>
-              <a class="project-link" href="https://medinoteai.netlify.app/" target="_blank" rel="noopener"><span data-i18n="view_project">View project</span> ↗</a>
+              <div class="project-links">
+                <button type="button" class="project-link project-demo" data-demo="assets/medinote-ai-demo.mp4" data-poster="assets/medinote-ai-demo-poster.jpg"><i class="fa-solid fa-play"></i> <span data-i18n="view_demo">View demonstration</span></button>
+                <a class="project-link" href="assets/medinote-ai-documentation.pdf" target="_blank" rel="noopener"><span data-i18n="view_docs">View documentation</span> ↗</a>
+              </div>
+            </div>
+          </div>
+        </article>
+        <article class="work-card reveal" data-tilt>
+          <div class="work-image work-image-3">
+            <img class="work-photo" style="object-position:top left" src="assets/flowly-dashboard.jpg" alt="Flowly dashboard" />
+            <div class="work-image-bg">
+              <div class="work-shape work-shape-5"></div>
+              <div class="work-shape work-shape-6"></div>
+              <div class="project-icon"><i class="fa-solid fa-list-check"></i></div>
+            </div>
+            <div class="work-overlay">
+              <div class="work-status in-progress" data-i18n="status_progress">In Progress</div>
+              <div class="work-category">Productivity · Task &amp; Project Management</div>
+              <h3>Flowly</h3>
+              <p data-i18n="proj3_desc">Flowly is a task and project management application that helps you organize your priorities, track your progress and meet your deadlines through a simple, intuitive interface.<br>Your ideas, your priorities, your rhythm.</p>
+              <ul class="service-tags">
+                <li>Task Management</li><li>Projects</li><li>Kanban</li><li>Calendar</li><li>Web App</li>
+              </ul>
             </div>
           </div>
         </article>
@@ -396,25 +462,6 @@
               <p data-i18n="proj2_desc">Preparation and structuring of a public procurement file for medical equipment.</p>
               <ul class="service-tags">
                 <li>Documentation</li><li>Structuring</li><li>Analysis</li><li>Digital Workflow</li>
-              </ul>
-            </div>
-          </div>
-        </article>
-        <article class="work-card reveal" data-tilt>
-          <div class="work-image work-image-3">
-            <img class="work-photo work-photo-contain" src="assets/ai-solution.png" alt="Artificial intelligence project icon" />
-            <div class="work-image-bg">
-              <div class="work-shape work-shape-5"></div>
-              <div class="work-shape work-shape-6"></div>
-              <div class="project-icon"><i class="fa-solid fa-robot"></i></div>
-            </div>
-            <div class="work-overlay">
-              <div class="work-status in-progress" data-i18n="status_progress">In Progress</div>
-              <div class="work-category">AI & Healthcare · Academic Project</div>
-              <h3 data-i18n="proj3_title">Artificial Intelligence Solution</h3>
-              <p data-i18n="proj3_desc">Development of an AI-based healthcare solution connecting AI and healthcare technologies.</p>
-              <ul class="service-tags">
-                <li>Python</li><li>AI</li><li>Machine Learning</li><li>Healthcare</li>
               </ul>
             </div>
           </div>
@@ -536,7 +583,6 @@
             <span class="mail-arrow">↗</span>
           </a>
           <div class="socials">
-            <a href="assets/haitam-tedbir-cv-en.pdf" class="cv-download" download><i class="fa-solid fa-file-arrow-down"></i> <span data-i18n="hero_cta_cv">Download CV</span></a>
             <a href="https://www.linkedin.com/in/haitamtedbir/" target="_blank" rel="noopener"><i class="fa-brands fa-linkedin-in"></i> LinkedIn</a>
             <a href="https://github.com/haitamtedbir-code" target="_blank" rel="noopener"><i class="fa-brands fa-github"></i> GitHub</a>
             <a href="https://www.instagram.com/haithemht_/" target="_blank" rel="noopener"><i class="fa-brands fa-instagram"></i> Instagram</a>
@@ -582,6 +628,15 @@
   </footer>
 
   <button class="to-top" aria-label="Back to top">↑</button>
+  <div class="demo-modal" id="demoModal" role="dialog" aria-modal="true" aria-label="MediNOTE AI" hidden>
+    <div class="demo-backdrop" data-close></div>
+    <div class="demo-box">
+      <button type="button" class="demo-close" data-close aria-label="Close"><i class="fa-solid fa-xmark"></i></button>
+      <video controls playsinline preload="none"></video>
+    </div>
+  </div>
+
   <script src="script.js"></script>
+  <script src="skills-mesh.js"></script>
 </body>
 </html>
